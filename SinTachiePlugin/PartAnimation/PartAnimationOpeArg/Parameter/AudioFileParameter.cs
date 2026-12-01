@@ -1,5 +1,4 @@
-﻿using NAudio.Wave;
-using SinTachiePlugin.Draw;
+﻿using SinTachiePlugin.Draw;
 using SinTachiePlugin.PartAnimation.PartAnimationOpeArg.Argument.Abrir;
 using SinTachiePlugin.PartAnimation.PartAnimationOpeArg.Argument.AudioFilePath;
 using SinTachiePlugin.PartAnimation.PartAnimationOpeArg.Argument.Cerrar;
@@ -16,7 +15,7 @@ using YukkuriMovieMaker.Project;
 
 namespace SinTachiePlugin.PartAnimation.PartAnimationOpeArg.Parameter
 {
-    internal class AudioFileParameter : PartAnimationOpeArgBase, IAbrirParameter, ICerrarParameter, IAudioFilePathParameter, IContentOffsetParameter, IPlaybackSpeedParameter, IPlaybackLoopParameter
+    internal class AudioFileParameter : PartAnimationOpeArgBase, IAbrirParameter, ICerrarParameter, IAudioFilePathParameter, IContentOffsetParameter, IPlaybackSpeedParameter, IPlaybackLoopParameter, IFileItem
     {
         [Display(Name = nameof(TextResource.PartAnimationOpeArg_Open), ResourceType = typeof(TextResource))]
         [AnimationSlider("F1", "%", -100, 100)]
@@ -109,6 +108,25 @@ namespace SinTachiePlugin.PartAnimation.PartAnimationOpeArg.Parameter
             AudioFileParameter clone = new();
             clone.CopyFrom(this);
             return clone;
+        }
+
+        public IEnumerable<string> GetFiles()
+        {
+            if (!string.IsNullOrWhiteSpace(AudioFilePath))
+                yield return AudioFilePath;
+        }
+
+        public void ReplaceFile(string from, string to)
+        {
+            if (AudioFilePath == from)
+                AudioFilePath = to;
+        }
+
+        public IEnumerable<TimelineResource> GetResources()
+        {
+            if (!string.IsNullOrWhiteSpace(AudioFilePath))
+                if (TimelineResource.TryParseFromPath(AudioFilePath, TimelineResourceType.Image, out TimelineResource? tr_0))
+                    yield return tr_0;
         }
 
         protected override IEnumerable<IAnimatable> GetAnimatables() => [Abrir, Cerrar];

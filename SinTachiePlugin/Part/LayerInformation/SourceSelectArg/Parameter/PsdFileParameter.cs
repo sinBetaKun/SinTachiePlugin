@@ -111,6 +111,30 @@ namespace SinTachiePlugin.Part.LayerInformation.SourceSelectArg.Parameter
             return clone;
         }
 
+        public override IEnumerable<string> GetFiles()
+        {
+            foreach (string st in PsdFileInfo.GetFiles().Where(x => string.IsNullOrWhiteSpace(x)))
+                yield return st;
+
+            foreach (string st in PartAnimationValueArg.GetFiles())
+                yield return st;
+        }
+
+        public override void ReplaceFile(string from, string to)
+        {
+            PsdFileInfo.ReplaceFile(from, to);
+            PartAnimationValueArg.ReplaceFile(from, to);
+        }
+
+        public override IEnumerable<TimelineResource> GetResources()
+        {
+            foreach (TimelineResource tr in PsdFileInfo.GetResources())
+                yield return tr;
+
+            foreach (TimelineResource tr in PartAnimationValueArg.GetResources())
+                yield return tr;
+        }
+
         protected override IEnumerable<IAnimatable> GetAnimatables() => [ClippingArg, InsertArg, PartAnimationValueArg];
 
         protected override void SaveSharedData(SharedDataStore store)

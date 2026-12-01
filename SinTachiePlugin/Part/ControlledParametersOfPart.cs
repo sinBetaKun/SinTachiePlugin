@@ -33,7 +33,7 @@ namespace SinTachiePlugin.Part
     /// ユーザがコントローラーで編集できるパラメータをまとめたクラス。
     /// 何か新しくパラメータを追加したり、それらの管理システムを変更したいときは、このクラスを編集すること。
     /// </summary>
-    public class ControlledParametersOfPart : Animatable
+    public class ControlledParametersOfPart : Animatable, IFileItem
     {
         /// <summary>
         /// 表示・非表示
@@ -364,6 +364,30 @@ namespace SinTachiePlugin.Part
             ValueDependentArg = ThisLayerType.Convert(ValueDependentArg);
             PartEffectArg = ThisLayerType.Convert(PartEffectArg);
             oldType = ThisLayerType;
+        }
+
+        public IEnumerable<string> GetFiles()
+        {
+            foreach (string st in SourceSelectArg.GetFiles())
+                yield return st;
+
+            foreach (string st in PartEffectArg.GetFiles())
+                yield return st;
+        }
+
+        public void ReplaceFile(string from, string to)
+        {
+            SourceSelectArg.ReplaceFile(from, to);
+            PartEffectArg.ReplaceFile(from, to);
+        }
+
+        public IEnumerable<TimelineResource> GetResources()
+        {
+            foreach (TimelineResource tr in SourceSelectArg.GetResources())
+                yield return tr;
+
+            foreach (TimelineResource tr in PartEffectArg.GetResources())
+                yield return tr;
         }
 
         protected override IEnumerable<IAnimatable> GetAnimatables() => 

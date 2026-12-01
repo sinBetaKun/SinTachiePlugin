@@ -1,5 +1,4 @@
-﻿using SinTachiePlugin.Draw;
-using YukkuriMovieMaker.Player.Video;
+﻿using YukkuriMovieMaker.Player.Video;
 using YukkuriMovieMaker.Project;
 
 namespace SinTachiePlugin.PartAnimation.PartAnimationOpeArg

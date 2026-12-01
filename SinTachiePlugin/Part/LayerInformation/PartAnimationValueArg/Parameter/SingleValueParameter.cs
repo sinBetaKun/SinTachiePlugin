@@ -53,5 +53,11 @@ namespace SinTachiePlugin.Part.LayerInformation.PartAnimationValueArg.Parameter
             if (store.Load<SingleValueSharedData>() is SingleValueSharedData singleValueSharedData)
                 singleValueSharedData.CopyTo(this);
         }
+
+        public override IEnumerable<string> GetFiles() => PartAnimationValue.GetFiles();
+
+        public override void ReplaceFile(string from, string to) => PartAnimationValue.ReplaceFile(from, to);
+
+        public override IEnumerable<TimelineResource> GetResources() => PartAnimationValue.GetResources();
     }
 }

@@ -40,6 +40,12 @@ namespace SinTachiePlugin.Part.LayerInformation.PartAnimationValueArg.Parameter
             return clone;
         }
 
+        public override IEnumerable<string> GetFiles() => [.. PartAnimationValues.SelectMany(x => x.GetFiles())];
+
+        public override void ReplaceFile(string from, string to) => PartAnimationValues.ForEach(x => x.ReplaceFile(from, to));
+
+        public override IEnumerable<TimelineResource> GetResources() => [.. PartAnimationValues.SelectMany(x => x.GetResources())];
+
         protected override IEnumerable<IAnimatable> GetAnimatables() => [.. PartAnimationValues];
 
         protected override void SaveSharedData(SharedDataStore store)

@@ -7,10 +7,11 @@ using SinTachiePlugin.Properties;
 using System.ComponentModel.DataAnnotations;
 using YukkuriMovieMaker.Commons;
 using YukkuriMovieMaker.Controls;
+using YukkuriMovieMaker.Project;
 
 namespace SinTachiePlugin.PartAnimation
 {
-    internal class PartAnimationValue : Animatable
+    internal class PartAnimationValue : Animatable, IFileItem
     {
         [Display(GroupName = nameof(TextResource.PartAnimationOpeArg_GroupName), Name = nameof(TextResource.PartAnimationOpeMode), ResourceType = typeof(TextResource), Order = 2)]
         [EnumComboBox]
@@ -145,6 +146,26 @@ namespace SinTachiePlugin.PartAnimation
             AnmOpeArgments = AnmOpeMode.Convert(AnmOpeArgments);
 
             return base.EndEditAsync();
+        }
+
+        public IEnumerable<string> GetFiles()
+        {
+            if (AnmOpeArgments is IFileItem fi)
+                foreach (string st in fi.GetFiles())
+                    yield return st;
+        }
+
+        public void ReplaceFile(string from, string to)
+        {
+            if (AnmOpeArgments is IFileItem fi)
+                fi.ReplaceFile(from, to);
+        }
+
+        public IEnumerable<TimelineResource> GetResources()
+        {
+            if (AnmOpeArgments is IFileItem fi)
+                foreach (TimelineResource tr in fi.GetResources())
+                    yield return tr;
         }
 
         protected override IEnumerable<IAnimatable> GetAnimatables() => [AnmOpeArgments];

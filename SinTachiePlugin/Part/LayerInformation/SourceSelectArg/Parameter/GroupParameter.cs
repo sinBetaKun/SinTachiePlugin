@@ -32,6 +32,12 @@ namespace SinTachiePlugin.Part.LayerInformation.SourceSelectArg.Parameter
             return clone;
         }
 
+        public override IEnumerable<string> GetFiles() => [];
+
+        public override void ReplaceFile(string from, string to) {}
+
+        public override IEnumerable<TimelineResource> GetResources() => [];
+
         protected override IEnumerable<IAnimatable> GetAnimatables() => [];
 
         protected override void SaveSharedData(SharedDataStore store)

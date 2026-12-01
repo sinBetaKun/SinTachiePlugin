@@ -33,5 +33,13 @@ namespace SinTachiePlugin.Part.PartEffect.PartEffectArg.Parameter
         protected override void LoadSharedData(SharedDataStore store)
         {
         }
+
+        public override IEnumerable<string> GetFiles() => [];
+
+        public override void ReplaceFile(string from, string to)
+        {
+        }
+
+        public override IEnumerable<TimelineResource> GetResources() => [];
     }
 }

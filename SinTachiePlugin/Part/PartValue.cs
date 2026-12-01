@@ -4,10 +4,11 @@ using SinTachiePlugin.Parts;
 using System.ComponentModel.DataAnnotations;
 using System.Windows;
 using YukkuriMovieMaker.Commons;
+using YukkuriMovieMaker.Project;
 
 namespace SinTachiePlugin.Part
 {
-    public class PartValue : Animatable
+    public class PartValue : Animatable, IFileItem
     {
         /// <summary>
         /// リストを木構造にしたものにおける深度。
@@ -64,5 +65,11 @@ namespace SinTachiePlugin.Part
             DepthMargin = new Thickness(Depth * Coef, 0, 0, 0);
             return base.EndEditAsync();
         }
+
+        public IEnumerable<string> GetFiles() => [.. ControlledParameters.GetFiles()];
+
+        public void ReplaceFile(string from, string to) => ControlledParameters.ReplaceFile(from, to);
+
+        public IEnumerable<TimelineResource> GetResources() => [.. ControlledParameters.GetResources()];
     }
 }

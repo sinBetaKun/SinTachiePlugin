@@ -85,5 +85,29 @@ namespace SinTachiePlugin.Part.PartEffect.PartEffectArg.Parameter
             if (store.Load<EffectsSharedData>() is EffectsSharedData effectsSharedData)
                 Effects = [.. effectsSharedData.Effects];
         }
+
+        public override IEnumerable<string> GetFiles() => [.. Effects.Select(x => x.GetFiles()).SelectMany(x => x)];
+
+        public override void ReplaceFile(string from, string to)
+        {
+            foreach (IVideoEffect effect in Effects)
+                effect.ReplaceFile(from, to);
+        }
+
+        public override IEnumerable<TimelineResource> GetResources()
+        {
+            foreach (IVideoEffect effect in Effects)
+            {
+                foreach (TimelineResource tr_1 in effect.GetResources())
+                    yield return tr_1;
+
+                if (ContentId.TryParses(effect.Remark, out ContentId[]? contentIds))
+                    foreach (ContentId contentId in contentIds)
+                        yield return TimelineResource.CreateFromContentId(contentId);
+
+                if (TimelineResource.TryCreateFromVideoEffect(effect, out TimelineResource? resource))
+                    yield return resource;
+            }
+        }
     }
 }

@@ -2,7 +2,7 @@
 
 namespace SinTachiePlugin.Part.LayerInformation.SourceSelectArg
 {
-    public abstract class SourceSelectArgBase : SharedParameterBase
+    public abstract class SourceSelectArgBase : SharedParameterBase, IFileItem
     {
         public SourceSelectArgBase()
         {
@@ -15,5 +15,11 @@ namespace SinTachiePlugin.Part.LayerInformation.SourceSelectArg
         public abstract SourceSelectArgBase GetClone();
 
         public abstract void CopyFrom(SourceSelectArgBase? origin);
+
+        public abstract IEnumerable<string> GetFiles();
+
+        public abstract void ReplaceFile(string from, string to);
+
+        public abstract IEnumerable<TimelineResource> GetResources();
     }
 }
