@@ -120,6 +120,25 @@ namespace SinTachiePlugin.Part.LayerInformation.SourceSelectArg.Parameter
 
         protected override IEnumerable<IAnimatable> GetAnimatables() => [ClippingArg, InsertArg];
 
+        public override IEnumerable<string> GetFiles()
+        {
+            if (!string.IsNullOrWhiteSpace(VideoFilePath))
+                yield return VideoFilePath;
+        }
+
+        public override void ReplaceFile(string from, string to)
+        {
+            if (VideoFilePath == from)
+                VideoFilePath = to;
+        }
+
+        public override IEnumerable<TimelineResource> GetResources()
+        {
+            if (!string.IsNullOrWhiteSpace(VideoFilePath))
+                if (TimelineResource.TryParseFromPath(VideoFilePath, TimelineResourceType.Image, out TimelineResource? tr))
+                    yield return tr;
+        }
+
         protected override void SaveSharedData(SharedDataStore store)
         {
             store.Save(new ParentSharedData(this));

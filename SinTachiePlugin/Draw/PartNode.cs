@@ -38,7 +38,6 @@ namespace SinTachiePlugin.Draw
         public float Z { get; private set; } = 0.0f;
         public bool OutputChanged { get; private set; } = true;
         public bool ZChanged { get; private set; } = true;
-        //private bool _sourceChanged = false;
 
         public PartNode(IGraphicsDevicesAndContext devices, AudioSourceManager asm)
         {
@@ -367,6 +366,8 @@ namespace SinTachiePlugin.Draw
 
         public void Dispose()
         {
+            _centerEffect.SetInput(0, null, true);
+            _centerEffect.Dispose();
             _empty.Dispose();
             _effectCain.ForEach(x => x.Dispose());
             _drawer.Dispose();

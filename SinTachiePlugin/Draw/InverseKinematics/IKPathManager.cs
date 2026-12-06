@@ -221,9 +221,12 @@ namespace SinTachiePlugin.Draw.InverseKinematics
                     Rotate = pndd_4r_0.Rotate * m_4rtt4r2j_0
                 };
 
-                foreach (PartNode pn_0 in ikp_0.R2J)
+                foreach (PartNode pn_0 in
+                    ikp_0.BTW_RJ.Concat(overall.Where(
+                        x => x.Ancestors.Intersect(ikp_0.BTW_RJ.Append(ikp_0.Root)).Any() && !x.Ancestors.Intersect(ikp_0.GetJ2P()).Any())
+                    .Except(ikp_0.GetUnsettleds())))
                 {
-                    PartNodeDrawDescription pndd_0 = pn_0.DrawDescByIK;
+                    PartNodeDrawDescription pndd_0 = pn_0.DrawDescByOnlyEffects;
                     Vector3 vec_0 = pndd_0.Draw;
                     Vector3 vec_1 = Vector3.Transform(vec_0 - pndd_4r_0.Draw, m_4rtt4r2j_0);
                     PartNodeDrawDescription pndd_1 = pndd_0 with
@@ -234,11 +237,12 @@ namespace SinTachiePlugin.Draw.InverseKinematics
                     pn_0.DrawDescByIK = pndd_1;
                 }
 
-                PartNode[] pn_a_4j2p_0 = [.. ikp_0.J2P, ikp_0.PreEndEffect];
-
-                foreach (PartNode pn_0 in pn_a_4j2p_0)
+                foreach (PartNode pn_0 in
+                    ikp_0.BTW_JP.Append(ikp_0.PreEndEffect).Concat(overall.Where(
+                        x => x.Ancestors.Intersect(ikp_0.GetJ2P()).Any())
+                    .Except(ikp_0.GetUnsettleds())))
                 {
-                    PartNodeDrawDescription pndd_0 = pn_0.DrawDescByIK;
+                    PartNodeDrawDescription pndd_0 = pn_0.DrawDescByOnlyEffects;
                     Vector3 vec_0 = pndd_0.Draw;
                     Vector3 vec_1 = Vector3.Transform(vec_0 - pndd_4j_0.Draw, m_4rtt4j2p);
                     PartNodeDrawDescription pndd_1 = pndd_0 with
