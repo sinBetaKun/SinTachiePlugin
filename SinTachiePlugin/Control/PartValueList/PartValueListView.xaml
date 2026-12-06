@@ -170,6 +170,7 @@
                     Target="{Binding ElementName=ItemList,Path=SelectedValue}"
                     BeginEdit="PropertiesEditor_BeginEdit" 
                     EndEdit="PropertiesEditor_EndEdit"
+                    GroupExpansionScope="SinTachiePlugin.PartValueListView.PropertiesEditor"
                     Grid.Row="2">
                 </c:PropertiesEditor>
             </Grid>

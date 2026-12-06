@@ -311,6 +311,7 @@ namespace SinTachiePlugin.Draw
             Vector3 vec_4dr_0 = new();
             Vector3 vec_0;
             List<CustomNamePointParam> cnp_l0 = [];
+            Vector2 vec_4cnt_0 = new();
             pndd_l0.Reverse();
             pn_l0.Reverse();
 
@@ -318,16 +319,31 @@ namespace SinTachiePlugin.Draw
             {
                 PartNodeDrawDescription pndd_0 = pndd_l0[i];
                 PartNode pn_0 = pn_l0[i];
-                string s_4org_0 = pn_0.Params.OriginGroup.PointName;
+                PGoPN_Origin og_0 = pn_0.Params.OriginGroup;
 
-                if (!string.IsNullOrEmpty(s_4org_0)
-                    && cnp_l0.FirstOrDefault(p => p.Name == s_4org_0) is CustomNamePointParam cnp_0)
+                switch (og_0.OriginMode)
                 {
-                    vec_0 = new((float)cnp_0.X, (float)cnp_0.Y, 0);
-                }
-                else
-                {
-                    vec_0 = new();
+                    case OriginDefineMode.CenterOfParentSource:
+                        vec_0 = new(-vec_4cnt_0, .0f);
+                        break;
+
+                    case OriginDefineMode.CustomPointOfParent:
+                        string s_4org_0 = og_0.PointName;
+
+                        if (!string.IsNullOrEmpty(s_4org_0)
+                            && cnp_l0.FirstOrDefault(p => p.Name == s_4org_0) is CustomNamePointParam cnp_0)
+                        {
+                            vec_0 = new((float)cnp_0.X, (float)cnp_0.Y, 0);
+                        }
+                        else
+                        {
+                            vec_0 = new();
+                        }
+                        break;
+
+                    default:
+                        vec_0 = new();
+                        break;
                 }
 
                 Matrix4x4 m_0 =
@@ -349,6 +365,8 @@ namespace SinTachiePlugin.Draw
                 else                 m_4rtt_1 = pndd_0.Rotate;
 
                 cnp_l0 = pn_0.Params.CustomPointGroup.CustomNamePoints;
+                PGoPN_CenterPoint cntg_0 = pn_0.Params.CenterPointGroup;
+                vec_4cnt_0 = new((float)cntg_0.X, (float)cntg_0.Y);
             }
 
             _preOutput = img_0;

@@ -16,7 +16,7 @@ namespace SinTachiePlugin.Part.Origin.OriginArg.Parameter
         [Display(Name = nameof(TextResource.PartParam_Origin_OriginMode), ResourceType = typeof(TextResource))]
         [EnumComboBox]
         public OriginDefineMode OriginMode { get => _originDefineMode; set => Set(ref _originDefineMode, value); }
-        private OriginDefineMode _originDefineMode = OriginDefineMode.CenterOfParentSource;
+        private OriginDefineMode _originDefineMode = OriginDefineMode.CenterOfParent;
 
         [Display(AutoGenerateField = true)]
         public OriginSubArgBase SubArg { get => _subArg; set => Set(ref _subArg, value); }
