@@ -12,7 +12,7 @@ namespace SinTachiePlugin.PartAnimation.PartAnimationOpeArg.Parameter
     {
         [Display(Name = nameof(TextResource.PartAnimationOpeArg_StringInput), ResourceType = typeof(TextResource))]
         [TextEditor]
-        public string StringInput { get; set; } = string.Empty;
+        public string StringInput { get; set => Set(ref field, value); } = string.Empty;
 
         public override PartAnimationResultA GetResult(TachieSourceDescription desc)
         {

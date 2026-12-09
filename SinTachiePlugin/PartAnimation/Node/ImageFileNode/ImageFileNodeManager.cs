@@ -51,9 +51,6 @@ namespace SinTachiePlugin.PartAnimation.Node.ImageFileNode
             // 拡張子を取り除いた代表画像のファイル名
             string s_1 = Path.GetFileNameWithoutExtension(path);
 
-            // 代表画像のファイルの拡張子
-            string s_2 = Path.GetExtension(path);
-
             // 代表画像含めた、フォルダ内で発見された差分画像のパス群
             string[] s_a0 =
                 [..
@@ -77,7 +74,7 @@ namespace SinTachiePlugin.PartAnimation.Node.ImageFileNode
             }
 
             // 最大識別子数（ｱﾆﾒｰｼｮﾝﾚｲﾔｰの次元数）
-            int i_0 = dic_0.Values.Select(v => v.Length).Max();
+            int i_0 = dic_0.Values.Max(v => v.Length);
             
             // 代表画像のノード
             ImageFileNode ifn_0 = new(path, 0);
@@ -86,13 +83,13 @@ namespace SinTachiePlugin.PartAnimation.Node.ImageFileNode
             // 生成したノードを纏めるリスト
             List<ImageFileNode> ifn_l0 = [ifn_0];
 
-            // 識別子数順に生成リストへ登録
+            // 識別子数順に生成リストへ登録(i_1は今の次元数)
             for (int i_1 = 1; i_1 <= i_0; i_1++)
             {
                 foreach (var kv in dic_0.Where(x => x.Value.Length == i_1))
                 {
                     // 差分画像のファイルパス
-                    string s_3 = kv.Key;
+                    string s_3 = s_0 + "\\" + kv.Key;
                     
                     // 姉妹識別子群
                     string[] s_a1 = kv.Value;

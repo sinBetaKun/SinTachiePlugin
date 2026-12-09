@@ -26,8 +26,11 @@ namespace SinTachiePlugin.Draw.PartAnimation
                 if (pn_0.Params.SourceGroup.ThisLayerType == LayerType.Image && File.Exists(pn_0.Params.SourceGroup.FilePath))
                 {
                     ImmutableList<PartAnimationArg> paa_l0 = pn_0.Params.PartAnimationValueGroup.PartAnimationArgs;
+
+                    // 次元別のPartAnimationArg
                     List<PartAnimationArg?> paa_l1 = [];
 
+                    // 次元別にPartAnimationArgを整理
                     foreach (PartAnimationArg paa_0 in paa_l0)
                     {
                         // 値が指定されず飛ばされたｱﾆﾒｰｼｮﾝﾚｲﾔｰ次元軸の情報を埋める。
@@ -37,15 +40,19 @@ namespace SinTachiePlugin.Draw.PartAnimation
                         paa_l1[paa_0.Index] = paa_0;
                     }
 
-                    // 
-                    List<PartAnimationResultA> parA_l2 = [];
+                    // 次元別のｱﾆﾒｰｼｮﾝ処理結果
+                    List<PartAnimationResultA> parA_l0 = [];
+
+                    // リンクの親子系列（先頭にリンク元を挿入）
                     List<PartAnimationArg> paa_l2 = [];
 
+                    // 次元ごとにPartAnimationArgを処理
                     foreach (PartAnimationArg? paa_0 in paa_l1)
                     {
+                        // 値が指定されず飛ばされたｱﾆﾒｰｼｮﾝﾚｲﾔｰ次元の値を1.0とする。
                         if (paa_0 is null)
                         {
-                            parA_l2.Add(PartAnimationResultA.FromVolume(1.0));
+                            parA_l0.Add(PartAnimationResultA.FromVolume(1.0));
                             continue;
                         }
 
@@ -78,46 +85,45 @@ namespace SinTachiePlugin.Draw.PartAnimation
                                     .FirstOrDefault(y => y.AnimationTag == paa_1.TargetAnimationTag) is not PartAnimationArg paa_2)
                                 break;
 
-                            paa_l2.Add(paa_2);
-
-                            if (paa_l2.GroupBy(x => x, ReferenceEqualityComparer.Instance).Any(g => g.Count() >= 2))
+                            // ループを発見した場合（リンク先のPartAnimationArgがループしている場合）
+                            if (paa_l2.Contains(paa_2))
                             {
-                                if (paa_0.IsVolume)
-                                {
-                                    parA_l2.Add(PartAnimationResultA.FromVolume(paa_0.Volume));
-                                    continue;
-                                }
-                                else
-                                {
-                                    parA_l2.Add(PartAnimationResultA.FromText(paa_0.Text));
-                                    continue;
-                                }
+                                paa_l2.Clear();
+                                paa_l2.Add(paa_0);
+                                break;
                             }
 
+                            paa_l2.Add(paa_2);
                             paa_1 = paa_2;
                         }
 
-                        paa_l2.RemoveAt(0);
-                        PartAnimationResultA parA_3 = paa_0.IsVolume
-                        ? PartAnimationResultA.FromVolume(paa_0.Volume)
-                        : PartAnimationResultA.FromText(paa_0.Text);
+                        paa_l2.Reverse();
+                        paa_1 = paa_l2.First();
+                        PartAnimationResultA parA_0 = new(paa_1.IsVolume, paa_1.Text, paa_1.Volume);
+                        paa_l2.RemoveAt(0); // 先頭はたった今処理したので除外。
 
                         foreach (PartAnimationArg paa_2 in paa_l2)
                         {
                             if (paa_2.IsVolume)
                             {
-                                if (paa_2.LinkOpeMode == PartAnimationLinkOpeMode.Add)
-                                    parA_3 = new(true, parA_3.Text, parA_3.Volume + paa_2.Volume);
-                                else
-                                    parA_3 = new(true, parA_3.Text, parA_3.Volume * paa_2.Volume);
+                                switch (paa_2.LinkOpeMode)
+                                {
+                                    case PartAnimationLinkOpeMode.Add:
+                                        parA_0 = new(true, parA_0.Text, parA_0.Volume + paa_2.Volume);
+                                        break;
+
+                                    case PartAnimationLinkOpeMode.Multiply:
+                                        parA_0 = new(true, parA_0.Text, parA_0.Volume * paa_2.Volume);
+                                        break;
+                                }
                             }
                             else
                             {
-                                parA_3 = new(false, paa_2.Text, parA_3.Volume);
+                                parA_0 = new(false, paa_2.Text, parA_0.Volume);
                             }
                         }
 
-                        parA_l2.Add(parA_3);
+                        parA_l0.Add(parA_0);
                         continue;
                     }
 
@@ -129,7 +135,7 @@ namespace SinTachiePlugin.Draw.PartAnimation
                             return x.NormalizationMode;
                     })];
 
-                    pn_0.UpdateIfnm(parA_l2, panm_l0);
+                    pn_0.UpdateIfnm(parA_l0, panm_l0);
                 }
                 else
                 {

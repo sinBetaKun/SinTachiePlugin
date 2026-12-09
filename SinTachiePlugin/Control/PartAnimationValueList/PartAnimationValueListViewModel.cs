@@ -1,5 +1,4 @@
 ﻿using SinTachiePlugin.PartAnimation;
-using System;
 using System.Collections.Immutable;
 using System.ComponentModel;
 using YukkuriMovieMaker.Commons;
@@ -49,16 +48,12 @@ namespace SinTachiePlugin.Control.PartAnimationValueList
 
             if (!Values.SequenceEqual(list))
                 Values = [.. list];
-
-            int index = SelectedIndex;
-            UpdateValues();
-            SelectedIndex = index;
         }
 
         public void SetProperties(List<PartAnimationValueExtra> list)
         {
             foreach (var property in _properties)
-                property.SetValue(list.Select(x => new PartAnimationValueExtra(x)).ToImmutableList());
+                property.SetValue(list.ToImmutableList());
         }
 
         public void InsertItems(List<PartAnimationValueExtra> items)
@@ -115,7 +110,7 @@ namespace SinTachiePlugin.Control.PartAnimationValueList
 
         public bool CanMoveDownItem()
         {
-            return SelectedIndex < Values.Count;
+            return SelectedIndex < Values.Count - 1;
         }
 
         public void MoveDownItem()

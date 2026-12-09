@@ -1,4 +1,6 @@
-﻿using System.IO;
+﻿using System.Buffers;
+using System.IO;
+using Windows.Storage.Streams;
 using YukkuriMovieMaker.Plugin;
 using YukkuriMovieMaker.Plugin.FileSource;
 
@@ -14,7 +16,6 @@ namespace SinTachiePlugin.Draw.DataAndOutput
         private readonly IAudioFileSource? _source;
         public bool Occupied { get; set; } = false;
         public float Value { get; private set; }
-        private float[] _buf;
 
         public AudioDataAndOutput(string filePath, int trackIndex, int fluency)
         {
@@ -22,13 +23,12 @@ namespace SinTachiePlugin.Draw.DataAndOutput
             {
                 FilePath = filePath;
                 TackIndex = trackIndex;
+                Duration = source.Duration;
                 _source = source;
-                _buf = new float[fluency];
             }
             else
             {
                 FilePath = string.Empty;
-                _buf = [];
             }
         }
 
@@ -42,15 +42,21 @@ namespace SinTachiePlugin.Draw.DataAndOutput
         {
             if (_source is null)
                 return;
-
-            if (fluency != _buf.Length)
-                _buf = new float[fluency];
-
             Time = time;
             _source.Seek(time);
-            _source.Read(_buf, 0, fluency);
-            Value = _buf.Average();
-            _nextTime = time + TimeSpan.FromSeconds(fluency / _source.Hz);
+            float[] f_a0 = ArrayPool<float>.Shared.Rent(fluency + 1);
+
+            try
+            {
+                _source.Read(f_a0, 0, fluency + 1);
+                Value = MathF.Sqrt(f_a0.Sum(x => x * x) / (fluency + 1));
+            }
+            finally
+            {
+                ArrayPool<float>.Shared.Return(f_a0);
+            }
+
+            _nextTime = time + TimeSpan.FromSeconds((double)(fluency + 1) / _source.Hz);
         }
 
         public void Dispose()

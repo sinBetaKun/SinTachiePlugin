@@ -12,13 +12,19 @@ namespace SinTachiePlugin.PartAnimation.PartAnimarionLinkArgment.Parameter
     {
         [Display(Name = nameof(TextResource.PartAnimationLink_TargetPartTag), ResourceType = typeof(TextResource))]
         [TextEditor]
-        public string TargetPartTag { get => targetPartTag; set => Set(ref targetPartTag, value); }
-        private string targetPartTag = string.Empty;
+        public string TargetPartTag
+        {
+            get;
+            set => Set(ref field, value);
+        } = string.Empty;
 
         [Display(Name = nameof(TextResource.PartAnimationLink_TargetAnimationTag), ResourceType = typeof(TextResource))]
         [TextEditor]
-        public string TargetAnimationTag { get => targetAnimationTag; set => Set(ref targetAnimationTag, value); }
-        private string targetAnimationTag = string.Empty;
+        public string TargetAnimationTag
+        {
+            get;
+            set => Set(ref field, value);
+        } = string.Empty;
 
         public DoLinkParameter()
         {
@@ -31,9 +37,9 @@ namespace SinTachiePlugin.PartAnimation.PartAnimarionLinkArgment.Parameter
         public override void CopyFrom(PartAnimationLinkArgBase? origin)
         {
             if (origin is ITargetPartTagParameter targetPartTagParameter)
-                targetPartTagParameter.TargetPartTag = TargetPartTag;
+                TargetPartTag = targetPartTagParameter.TargetPartTag;
             if (origin is ITargetAnimationTagParameter targetAnimationTagParameter)
-                targetAnimationTagParameter.TargetAnimationTag = TargetAnimationTag;
+                TargetAnimationTag = targetAnimationTagParameter.TargetAnimationTag;
         }
 
         public override PartAnimationLinkArgBase GetClone()

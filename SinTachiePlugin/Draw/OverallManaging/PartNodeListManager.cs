@@ -60,7 +60,10 @@ namespace SinTachiePlugin.Draw.OverallManaging
 
         public void Update(IEnumerable<PartValueAndFL> pvfls, TachieSourceDescription desc)
         {
-            List<string> s_l0 = [];
+            // パーツタグ一覧
+            List<string> st_l0 = [];
+
+            // 描画順序リスト上の順序通りに並べた、同じタグを持つパーツごとにわけたリスト群
             List<List<PartValueAndFL>> pvfl_l_l0 = [];
 
             foreach (PartValueAndFL pvfl_0 in pvfls)
@@ -72,16 +75,16 @@ namespace SinTachiePlugin.Draw.OverallManaging
 
                 if (string.IsNullOrEmpty(pvfl_1.Tag))
                 {
-                    s_l0.Add(string.Empty);
+                    st_l0.Add(string.Empty);
                     pvfl_l_l0.Add([pvfl_0]);
                 }
                 else
                 {
-                    int i_0 = s_l0.IndexOf(pvfl_1.Tag);
+                    int i_0 = st_l0.IndexOf(pvfl_1.Tag);
 
                     if (i_0 < 0)
                     {
-                        s_l0.Add(pvfl_1.Tag);
+                        st_l0.Add(pvfl_1.Tag);
                         pvfl_l_l0.Add([pvfl_0]);
                     }
                     else
@@ -92,13 +95,13 @@ namespace SinTachiePlugin.Draw.OverallManaging
             }
 
             List<PartNode> pn_l0 = [.. Overall];
-            PartNode[] pn_a0 = new PartNode[s_l0.Count];
+            PartNode[] pn_a0 = new PartNode[st_l0.Count];
             bool b_0 = false;
             _asm.ResetAsseted();
 
-            for (int i_0 = 0; i_0 < s_l0.Count; i_0++)
+            for (int i_0 = 0; i_0 < st_l0.Count; i_0++)
             {
-                if (pn_l0.FirstOrDefault(x => x.Tag == s_l0[i_0]) is PartNode pn_1)
+                if (pn_l0.FirstOrDefault(x => x.Tag == st_l0[i_0]) is PartNode pn_1)
                 {
                     // ここ実は理論上、Tagが空文字列でもうまくいくんですよ
                     pn_l0.Remove(pn_1);

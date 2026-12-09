@@ -67,7 +67,7 @@ namespace SinTachiePlugin.Part
         /// <summary>
         /// コメント。描画順序リストに表示されるメモ。
         /// </summary>
-        [Display(GroupName = nameof(TextResource.GroupName_LayerInfo), Name = nameof(TextResource.PartParam_LayerInfo_Comment), ResourceType = typeof(TextResource))]
+        [Display(GroupName = nameof(TextResource.GroupName_LayerInfo), Name = nameof(TextResource.PartParam_LayerInfo_Comment), ResourceType = typeof(TextResource), Order = 255)]
         [TextEditor]
         public string Comment { get; set => Set(ref field, value); } = string.Empty;
 

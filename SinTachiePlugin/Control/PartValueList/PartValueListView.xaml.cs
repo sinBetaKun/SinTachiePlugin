@@ -514,8 +514,12 @@ namespace SinTachiePlugin.Control.PartValueList
                 else
                     sourcePath = ((VideoFileParameter)param.SourceSelectArg).VideoFilePath;
 
-                PartValueTemplateEditorDialog dialog = new();
+                PartValueTemplateEditorDialog dialog = new()
+                {
+                    PartValue = selected
+                };
                 dialog.SetSourcePath(sourcePath);
+                dialog.ShowDialog();
 
                 if (dialog.SelectedTemplate is null)
                     return;

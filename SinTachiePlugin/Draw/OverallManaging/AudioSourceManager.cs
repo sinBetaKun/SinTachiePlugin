@@ -33,7 +33,7 @@ namespace SinTachiePlugin.Draw.OverallManaging
                 else if (loop)
                     ts_0 = TimeSpan.FromTicks(time.Ticks % do_0.Duration.Ticks);
                 else
-                    ts_0 = TimeSpan.FromTicks(do_0.Duration.Ticks - 1);
+                    return 0f;
 
                 _dos.Add(do_0);
             }
@@ -46,7 +46,7 @@ namespace SinTachiePlugin.Draw.OverallManaging
                 else if (loop)
                     ts_0 = TimeSpan.FromTicks(time.Ticks % do_0.Duration.Ticks);
                 else
-                    ts_0 = TimeSpan.FromTicks(do_0.Duration.Ticks - 1);
+                    return 0f;
 
                 if (do_a0.FirstOrDefault(x => x.Time == ts_0 && x.Occupied) is AudioDataAndOutput do_1)
                     return do_1.Value;

@@ -62,7 +62,7 @@ namespace SinTachiePlugin.Draw.ParamGroupOfPartNode
 
                                         paa1.LinkOpeMode = pav.LinkOpeMode;
                                         paa1.NormalizationMode = pav.NormalizationMode;
-                                        UpdatePAA(paa1, pav, desc, pvfl.FL);
+                                        UpdatePAA(paa1, new(pav), desc, pvfl.FL);
 
                                         switch (pav.LinkOpeMode)
                                         {
@@ -95,7 +95,7 @@ namespace SinTachiePlugin.Draw.ParamGroupOfPartNode
                                         if (pav.Index > 0)
                                             paa2.Index = pav.Index;
 
-                                        UpdatePAA(paa2, pav, desc, pvfl.FL);
+                                        UpdatePAA(paa2, new(pav), desc, pvfl.FL);
 
                                         if (pav.NormalizationMode != PartAnimationNormalizationMode.DontOverride)
                                             paa2.NormalizationMode = pav.NormalizationMode;
@@ -103,11 +103,10 @@ namespace SinTachiePlugin.Draw.ParamGroupOfPartNode
                                         if (pav.LinkOpeMode != PartAnimationLinkOpeMode.DontOverride)
                                             paa2.LinkOpeMode = pav.LinkOpeMode;
 
-                                        if (pav.LinkOpeMode == PartAnimationLinkOpeMode.Add || pav.LinkOpeMode == PartAnimationLinkOpeMode.Multiply)
+                                        if (pav.LinkArgments is DoLinkParameter lp_0)
                                         {
-                                            DoLinkParameter lp = (DoLinkParameter)pav.LinkArgments;
-                                            paa2.TargetPartTag = lp.TargetPartTag;
-                                            paa2.TargetAnimationTag = lp.TargetAnimationTag;
+                                            paa2.TargetPartTag = lp_0.TargetPartTag;
+                                            paa2.TargetAnimationTag = lp_0.TargetAnimationTag;
                                         }
 
                                         partAnimationArgs.Add(paa2);
@@ -151,7 +150,7 @@ namespace SinTachiePlugin.Draw.ParamGroupOfPartNode
         {
             if (pav.AnmOpeArgments is AudioFileParameter afp_0)
             {
-                TimeSpan ts_0 = afp_0.ContentOffset + TimeSpan.FromSeconds(fl.Frame * afp_0.PlaybackSpeed / 1.0f / desc.FPS);
+                TimeSpan ts_0 = afp_0.ContentOffset + TimeSpan.FromSeconds(fl.Frame * afp_0.PlaybackSpeed / 100.0f / desc.FPS);
                 afp_0.SetAudioVolume(_asm.Request(afp_0.AudioFilePath, afp_0.AudioTrackIndex, ts_0, afp_0.PlaybackLoop, afp_0.Fluency));
             }
 
@@ -180,7 +179,7 @@ namespace SinTachiePlugin.Draw.ParamGroupOfPartNode
                 return new(Value: true);
 
             for (int i_0 = 0; i_0 < PartAnimationArgs.Count; i_0++)
-                if (PartAnimationArgs[i_0].IsEqual(pg.PartAnimationArgs[i_0]))
+                if (!PartAnimationArgs[i_0].IsEqual(pg.PartAnimationArgs[i_0]))
                     return new(Value: true);
 
             return new(Value: false);

@@ -190,5 +190,10 @@ namespace SinTachiePlugin.Control.PartAnimationValueList
         {
             return [.. _clipboad.Select(v => new PartAnimationValueExtra(v))];
         }
+
+        private void ItemList_SelectionChanged(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
+        {
+            UpdateButtons();
+        }
     }
 }

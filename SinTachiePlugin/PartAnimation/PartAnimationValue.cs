@@ -13,24 +13,16 @@ namespace SinTachiePlugin.PartAnimation
 {
     internal class PartAnimationValue : Animatable, IFileItem
     {
-        [Display(GroupName = nameof(TextResource.PartAnimationOpeArg_GroupName), Name = nameof(TextResource.PartAnimationOpeMode), ResourceType = typeof(TextResource), Order = 2)]
+        [Display(Name = nameof(TextResource.PartAnimationOpeMode), ResourceType = typeof(TextResource))]
         [EnumComboBox]
-        public PartAnimationOpeMode AnmOpeMode { get => anmOpeMode; set => Set(ref anmOpeMode, value); }
-        private PartAnimationOpeMode anmOpeMode = PartAnimationOpeMode.Simple;
+        public PartAnimationOpeMode AnmOpeMode { get; set => Set(ref field, value); } = PartAnimationOpeMode.Simple;
 
-        [Display(GroupName = nameof(TextResource.PartAnimationOpeArg_GroupName), Name = nameof(TextResource.PartAnimationNormalizationMode), ResourceType = typeof(TextResource), Order = 3)]
+        [Display(Name = nameof(TextResource.PartAnimationNormalizationMode), ResourceType = typeof(TextResource))]
         [EnumComboBox]
-        public PartAnimationNormalizationMode NormalizationMode { get => normalizationMode; set => Set(ref normalizationMode, value); }
-        private PartAnimationNormalizationMode normalizationMode = PartAnimationNormalizationMode.Limit;
+        public PartAnimationNormalizationMode NormalizationMode { get; set => Set(ref field, value); } = PartAnimationNormalizationMode.Limit;
 
-        [Display(GroupName = nameof(TextResource.PartAnimationOpeArg_GroupName), AutoGenerateField = true, ResourceType = typeof(TextResource), Order = 4)]
-        public PartAnimationOpeArgBase AnmOpeArgments { get => anmOpeArgments; set => Set(ref anmOpeArgments, value); }
-        private PartAnimationOpeArgBase anmOpeArgments = new SimpleParameter();
-
-        [Display(GroupName = nameof(TextResource.PartAnimationOpeArg_GroupName), Name = nameof(TextResource.PartAnimationOpeArg_Comment), ResourceType = typeof(TextResource), Order = 5)]
-        [TextEditor(PropertyEditorSize = PropertyEditorSize.FullWidth)]
-        public string Comment { get => comment; set => Set(ref comment, value); }
-        string comment = string.Empty;
+        [Display(AutoGenerateField = true, ResourceType = typeof(TextResource))]
+        public PartAnimationOpeArgBase AnmOpeArgments { get; set => Set(ref field, value); } = new SimpleParameter();
 
         public PartAnimationValue()
         {
@@ -41,7 +33,13 @@ namespace SinTachiePlugin.PartAnimation
             AnmOpeMode = origin.AnmOpeMode;
             NormalizationMode = origin.NormalizationMode;
             AnmOpeArgments = origin.AnmOpeArgments.GetClone();
-            Comment = origin.Comment;
+        }
+
+        public PartAnimationValue(PartAnimationValueExtra origin)
+        {
+            AnmOpeMode = origin.AnmOpeMode;
+            NormalizationMode = origin.NormalizationMode;
+            AnmOpeArgments = origin.AnmOpeArgments.GetClone();
         }
 
         [Obsolete]
@@ -132,8 +130,6 @@ namespace SinTachiePlugin.PartAnimation
                     NormalizationMode |= PartAnimationNormalizationMode.Loop;
                     break;
             }
-
-            Comment = layerValue.Comment;
         }
 
         public override void BeginEdit()

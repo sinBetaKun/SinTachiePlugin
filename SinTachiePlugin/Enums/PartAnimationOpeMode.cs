@@ -27,7 +27,7 @@ namespace SinTachiePlugin.Enums
         RandomShuttle,
         [Display(Name = nameof(TextResource.PartAnimationOpeMode_RandomLoop), ResourceType = typeof(TextResource))]
         RandomLoop,
-        [Display(Name = nameof(TextResource.PartAnimationOpeMode_PeriodicLoop), ResourceType = typeof(TextResource))]
+        [Display(Name = nameof(TextResource.PartAnimationOpeMode_AudioFile), ResourceType = typeof(TextResource))]
         AudioFile,
         [Display(Name = nameof(TextResource.PartAnimationOpeMode_StringInput), ResourceType = typeof(TextResource))]
         StringInput,

@@ -21,6 +21,7 @@ namespace SinTachiePlugin.PartAnimation.PartAnimationOpeArg
                 PartAnimationOpeMode.PeriodicLoop => new PeriodicLoopParameter(store),
                 PartAnimationOpeMode.RandomShuttle => new RandomShuttleParameter(store),
                 PartAnimationOpeMode.RandomLoop => new RandomLoopParameter(store),
+                PartAnimationOpeMode.AudioFile => new AudioFileParameter(store),
                 PartAnimationOpeMode.StringInput => new StringInputParameter(store),
                 _ => throw new ArgumentOutOfRangeException(nameof(mode)),
             };

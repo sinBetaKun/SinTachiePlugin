@@ -31,11 +31,11 @@ namespace SinTachiePlugin.PartAnimation.PartAnimationOpeArg.Parameter
         private string _audioFilePath = string.Empty;
 
         [Display(Name = nameof(TextResource.PartAnimationOpeArg_Fluency), ResourceType = typeof(TextResource))]
-        [TextBoxSlider("F0", "", 0.0, 10.0)]
+        [TextBoxSlider("F0", "", 0.0, 20.0)]
         [Range(0.0, 100000.0)]
-        [DefaultValue(0.0)]
+        [DefaultValue(16.0)]
         public int Fluency { get => _fluency; set => Set(ref _fluency, value); }
-        private int _fluency = 0;
+        private int _fluency = 16;
 
         [Display(Name = nameof(TextResource.PartAnimationOpeArg_StartFrameNumber), ResourceType = typeof(TextResource))]
         [TextBoxSlider("F0", "", 0.0, 3.0)]

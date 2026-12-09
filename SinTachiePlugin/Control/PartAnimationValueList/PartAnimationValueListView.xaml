@@ -30,6 +30,7 @@
             </Grid.ColumnDefinitions>
             <ListBox ItemsSource="{Binding Path=Values}"
                      SelectedIndex="{Binding SelectedIndex}"
+                     SelectionChanged="ItemList_SelectionChanged"
                      VirtualizingPanel.IsVirtualizing="True"
                      Name="ItemList">
                 <ListBox.ItemTemplate>
@@ -75,15 +76,15 @@
                         Content="{StaticResource Plus}"
                         Click="AddButton_Click"/>
                 <Button x:Name="RemoveButton"
-                        Grid.Row="2"
+                        Grid.Row="1"
                         Content="{StaticResource Minus}"
                         Click="RemoveButton_Click"/>
                 <Button x:Name="UpButton"
-                        Grid.Row="3"
+                        Grid.Row="2"
                         Content="{StaticResource Up}"
                         Click="UpButton_Click"/>
                 <Button x:Name="DownButton"
-                        Grid.Row="4"
+                        Grid.Row="3"
                         Content="{StaticResource Down}"
                         Click="DownButton_Click"/>
             </Grid>
@@ -93,7 +94,7 @@
         <Border 
             BorderBrush="{DynamicResource {x:Static SystemColors.ActiveBorderBrushKey}}"
             BorderThickness="2"
-            Margin="4,4,0,12"
+            Margin="0,0,0,12"
             Grid.Row="2">
             <c:PropertiesEditor
                 Target="{Binding ElementName=ItemList,Path=SelectedValue}"
