@@ -42,6 +42,7 @@ namespace SinTachiePlugin.Part
             ControlledParametersOfPart param = new(block);
             ControlledParametersOfPartTemplate template = new(TextResource.PartSourceInfo_DefaultTemplateName, param);
             Templates = [template];
+            _stpsiPath = MakeStpsiPath(partInfo.StpiPath);
         }
 
         private static string MakeStpsiPath(string sourcePath)

@@ -524,7 +524,9 @@ namespace SinTachiePlugin.Control.PartValueList
                 if (dialog.SelectedTemplate is null)
                     return;
 
+                BeginEdit?.Invoke(this, EventArgs.Empty);
                 selected.ControlledParameters = new(dialog.SelectedTemplate.Param);
+                EndEdit?.Invoke(this, EventArgs.Empty);
             }
         }
 

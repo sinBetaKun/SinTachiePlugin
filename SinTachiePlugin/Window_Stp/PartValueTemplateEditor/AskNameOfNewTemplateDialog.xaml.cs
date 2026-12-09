@@ -26,12 +26,11 @@ namespace SinTachiePlugin.Window_Stp.PartValueTemplateEditor
 
         private void TemplateNameComboBox_Loaded(object sender, RoutedEventArgs e)
         {
-            _editableTextBox = (TextBox)TemplateNameComboBox.Template.FindName("PART_EditableTextBox", TemplateNameComboBox);
+            if (TemplateNameComboBox.Template.FindName("PART_EditableTextBox", TemplateNameComboBox) is not TextBox tb)
+                return;
 
-            if (_editableTextBox != null)
-            {
-                _editableTextBox.TextChanged += EditableTextBox_TextChanged;
-            }
+            _editableTextBox = tb;
+            _editableTextBox.TextChanged += EditableTextBox_TextChanged;
         }
 
         private void EditableTextBox_TextChanged(object sender, TextChangedEventArgs e)
