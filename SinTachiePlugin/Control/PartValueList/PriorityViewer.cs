@@ -1,4 +1,4 @@
-﻿using SinTachiePlugin.Enums;
+using SinTachiePlugin.Enums;
 using SinTachiePlugin.Part.Drawing.DrawingArg.Parameter;
 using SinTachiePlugin.Part.Drawing.DrawingArg.SubArgument;
 using SinTachiePlugin.Part.Drawing.DrawingArg.SubArgument.Argument.CustomMode;
@@ -26,6 +26,15 @@ namespace SinTachiePlugin.Control.PartValueList
         {
             InitializeUI();
             DataContextChanged += ArgsChanged;
+            Unloaded += (_, _) =>
+            {
+                if (_mainArg is not null)
+                    _mainArg.PropertyChanged -= MainArgPropChanged;
+                if (_subArg is not null)
+                    _subArg.PropertyChanged -= SubArgPropChanged;
+                if (_valueParam?.Priority.Values.FirstOrDefault() is { } p)
+                    p.PropertyChanged -= PriorityChanged;
+            };
         }
 
         private void InitializeUI()
@@ -68,10 +77,13 @@ namespace SinTachiePlugin.Control.PartValueList
                 _subArg?.PropertyChanged -= SubArgPropChanged;
                 _modeMaster = DrawingValueModeMaster.DontOverride;
                 _modeText.Visibility = Visibility.Collapsed;
-                _valueParam?.Priority.Values.First().PropertyChanged -= PriorityChanged;
+                if (_valueParam?.Priority.Values.FirstOrDefault() is { } prevP)
+                    prevP.PropertyChanged -= PriorityChanged;
                 _mainArg = null;
                 _subArg = null;
                 _valueParam = null;
+                _priorityMode = null;
+                _priority = 0.0;
                 _panel.Visibility = Visibility.Collapsed;
                 return;
             }
@@ -115,17 +127,23 @@ namespace SinTachiePlugin.Control.PartValueList
                 if (_subArg is not IValuesParameter param_1)
                 {
                     _priorityMode = null;
+                    _priority = 0.0;
                     _modeText.Visibility = Visibility.Collapsed;
-                    _valueParam?.Priority.Values.First().PropertyChanged -= PriorityChanged;
+                    if (_valueParam?.Priority.Values.FirstOrDefault() is { } prevP)
+                        prevP.PropertyChanged -= PriorityChanged;
                     _valueParam = null;
                     _panel.Visibility = Visibility.Collapsed;
                 }
                 else
                 {
+                    _priorityMode = null;
+                    _priority = double.NaN;
                     _subArg.PropertyChanged += SubArgPropChanged;
                     UpdateForSubArg();
-                    _valueParam?.Priority.Values.First().PropertyChanged -= PriorityChanged;
-                    param_1.Priority.Values.First().PropertyChanged += PriorityChanged;
+                    if (_valueParam?.Priority.Values.FirstOrDefault() is { } prevP)
+                        prevP.PropertyChanged -= PriorityChanged;
+                    if (param_1.Priority.Values.FirstOrDefault() is { } newP)
+                        newP.PropertyChanged += PriorityChanged;
                     _valueParam = param_1;
                     UpdatePriorityTextBlock();
                 }
@@ -166,10 +184,10 @@ namespace SinTachiePlugin.Control.PartValueList
 
         private void UpdatePriorityTextBlock()
         {
-            if (_valueParam is null)
+            if (_valueParam?.Priority.Values.FirstOrDefault() is not { } firstVal)
                 return;
 
-            double priority = _valueParam.Priority.Values.First().Value;
+            double priority = firstVal.Value;
 
             if (_priority != priority)
             {

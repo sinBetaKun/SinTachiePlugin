@@ -1,4 +1,4 @@
-﻿using Newtonsoft.Json;
+using Newtonsoft.Json;
 using SinTachiePlugin.Enums;
 using SinTachiePlugin.Informations;
 using SinTachiePlugin.Part.PartEffect.PartEffectArg.Argument.Effects;
@@ -35,6 +35,9 @@ namespace SinTachiePlugin.Part.PartEffect.PartEffectArg.Parameter
 
         public override void CopyFrom(PartEffectArgBase? origin)
         {
+            if (origin is IPEOverrideModeParameter peOverrideModeParameter)
+                PEOverrideMode = peOverrideModeParameter.PEOverrideMode;
+
             if (origin is IEffectsParameter effectsParameter)
             {
                 try
@@ -42,7 +45,7 @@ namespace SinTachiePlugin.Part.PartEffect.PartEffectArg.Parameter
                     string effectsStr = JsonConvert.SerializeObject(effectsParameter.Effects, Formatting.Indented, GetJsonSetting);
                     if (JsonConvert.DeserializeObject<IVideoEffect[]>(effectsStr, GetJsonSetting) is IVideoEffect[] effects)
                     {
-                        _effects = [.. effects];
+                        Effects = [.. effects];
                     }
                     else
                     {
@@ -51,7 +54,7 @@ namespace SinTachiePlugin.Part.PartEffect.PartEffectArg.Parameter
                 }
                 catch (Exception ex)
                 {
-                    _effects = [];
+                    Effects = [];
                     SinTachieDialog.ShowWarning(ex.Message);
                 }
             }

@@ -1,4 +1,4 @@
-﻿using SinTachiePlugin.PartAnimation;
+using SinTachiePlugin.PartAnimation;
 using System.Collections.Immutable;
 using System.ComponentModel;
 using YukkuriMovieMaker.Commons;
@@ -58,7 +58,7 @@ namespace SinTachiePlugin.Control.PartAnimationValueList
 
         public void InsertItems(List<PartAnimationValueExtra> items)
         {
-            if (SelectedIndex < -1 || SelectedIndex >= Values.Count)
+            if (items.Count == 0 || SelectedIndex < -1 || SelectedIndex >= Values.Count)
                 return;
 
             int index = SelectedIndex;
@@ -94,14 +94,14 @@ namespace SinTachiePlugin.Control.PartAnimationValueList
 
         public void MoveUpItem()
         {
-            if (SelectedIndex < 1)
+            if (SelectedIndex < 1 || SelectedIndex >= Values.Count)
                 return;
 
             int index = SelectedIndex;
             BeginEdit?.Invoke(this, EventArgs.Empty);
             List<PartAnimationValueExtra> values = [.. Values];
             PartAnimationValueExtra value = values[index];
-            values.Remove(value);
+            values.RemoveAt(index);
             values.Insert(index - 1, value);
             SetProperties(values);
             EndEdit?.Invoke(this, EventArgs.Empty);
@@ -110,19 +110,19 @@ namespace SinTachiePlugin.Control.PartAnimationValueList
 
         public bool CanMoveDownItem()
         {
-            return SelectedIndex < Values.Count - 1;
+            return SelectedIndex >= 0 && SelectedIndex < Values.Count - 1;
         }
 
         public void MoveDownItem()
         {
-            if (SelectedIndex >= Values.Count)
+            if (SelectedIndex < 0 || SelectedIndex >= Values.Count - 1)
                 return;
 
             int index = SelectedIndex;
             BeginEdit?.Invoke(this, EventArgs.Empty);
             List<PartAnimationValueExtra> values = [.. Values];
             PartAnimationValueExtra value = values[index];
-            values.Remove(value);
+            values.RemoveAt(index);
             values.Insert(index + 1, value);
             SetProperties(values);
             EndEdit?.Invoke(this, EventArgs.Empty);

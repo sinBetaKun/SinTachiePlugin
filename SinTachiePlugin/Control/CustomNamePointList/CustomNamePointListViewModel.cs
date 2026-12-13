@@ -1,4 +1,4 @@
-﻿using SinTachiePlugin.Part.CustomPoint.CustomPointArg.SubArgument;
+using SinTachiePlugin.Part.CustomPoint.CustomPointArg.SubArgument;
 using SinTachiePlugin.Properties;
 using System.Collections.Immutable;
 using System.ComponentModel;
@@ -14,7 +14,19 @@ namespace SinTachiePlugin.Control.CustomNamePointList
         public List<CustomNamePoint> Points { get => _points; set => Set(ref _points, value); }
         private List<CustomNamePoint> _points = [];
 
-        public int SelectedIndex { get => _selectedIndex; set => Set(ref _selectedIndex, value); }
+        public int SelectedIndex
+        {
+            get => _selectedIndex;
+            set
+            {
+                if (Set(ref _selectedIndex, value))
+                {
+                    RemoveCommand?.RaiseCanExecuteChanged();
+                    MoveUpCommand?.RaiseCanExecuteChanged();
+                    MoveDownCommand?.RaiseCanExecuteChanged();
+                }
+            }
+        }
         private int _selectedIndex = -1;
 
         public event EventHandler? BeginEdit;
@@ -27,6 +39,9 @@ namespace SinTachiePlugin.Control.CustomNamePointList
 
         public CustomNamePointListViewModel(ItemProperty[] properties)
         {
+            if (properties.Length == 0)
+                throw new ArgumentException("properties must not be empty.", nameof(properties));
+
             _properties = properties;
             _item = (INotifyPropertyChanged)properties[0].PropertyOwner;
             _item.PropertyChanged += Item_PropertyChanged;
@@ -58,13 +73,15 @@ namespace SinTachiePlugin.Control.CustomNamePointList
                         property.SetValue(points.Select(x => new CustomNamePoint(x)).ToImmutableList());
 
                     EndEdit?.Invoke(this, EventArgs.Empty);
-                    SelectedIndex = tmpSelectedIndex + 1;
+                    SelectedIndex = tmpSelectedIndex < 0 ? points.Count - 1 : tmpSelectedIndex + 1;
                 });
 
             RemoveCommand = new ActionCommand(
-                _ => _points.Count > 0,
+                _ => SelectedIndex >= 0 && SelectedIndex < _points.Count,
                 _ =>
                 {
+                    if (SelectedIndex < 0 || SelectedIndex >= Points.Count)
+                        return;
                     int tmpSelectedIndex = SelectedIndex;
                     BeginEdit?.Invoke(this, EventArgs.Empty);
                     List<CustomNamePoint> points = [.. Points];
@@ -96,9 +113,11 @@ namespace SinTachiePlugin.Control.CustomNamePointList
                 });
 
             MoveDownCommand = new ActionCommand(
-                _ => SelectedIndex < _points.Count - 1,
+                _ => SelectedIndex >= 0 && SelectedIndex < _points.Count - 1,
                 _ =>
                 {
+                    if (SelectedIndex < 0 || SelectedIndex >= Points.Count - 1)
+                        return;
                     int tmpSelectedIndex = SelectedIndex;
                     BeginEdit?.Invoke(this, EventArgs.Empty);
                     List<CustomNamePoint> points = [.. Points];

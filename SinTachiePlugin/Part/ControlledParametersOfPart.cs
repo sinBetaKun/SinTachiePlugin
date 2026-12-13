@@ -1,4 +1,4 @@
-﻿using SinTachiePlugin.Enums;
+using SinTachiePlugin.Enums;
 using SinTachiePlugin.Part.CenterPoint.CenterPointArg;
 using SinTachiePlugin.Part.CenterPoint.CenterPointArg.Parameter;
 using SinTachiePlugin.Part.CenterPoint.CenterPointArg.SubArgument.Parameter;
@@ -137,6 +137,7 @@ namespace SinTachiePlugin.Part
             CustomPointArg = origin.CustomPointArg.GetClone();
             ValueDependentArg = origin.ValueDependentArg.GetClone();
             PartEffectArg = origin.PartEffectArg.GetClone();
+            oldType = ThisLayerType;
         }
 
         [Obsolete]

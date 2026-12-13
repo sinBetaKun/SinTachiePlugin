@@ -1,4 +1,4 @@
-﻿using Newtonsoft.Json;
+using Newtonsoft.Json;
 using SinTachiePlugin.Informations;
 using SinTachiePlugin.Parts;
 using SinTachiePlugin.Properties;
@@ -92,6 +92,9 @@ namespace SinTachiePlugin.Part
 
         public void Export()
         {
+            if (string.IsNullOrEmpty(_stpsiPath))
+                return;
+
             try
             {
                 string stspi = JsonConvert.SerializeObject(this, Formatting.Indented, GetJsonSetting);

@@ -1,4 +1,4 @@
-﻿using Newtonsoft.Json;
+using Newtonsoft.Json;
 using SinTachiePlugin.Enums;
 using SinTachiePlugin.Informations;
 using SinTachiePlugin.Part;
@@ -327,7 +327,6 @@ namespace SinTachiePlugin.Control.PartValueList
 
                     if (dialog == MessageBoxResult.OK)
                     {
-                        BeginEdit?.Invoke(this, EventArgs.Empty);
                         string tagName = "[UnNamed]";
                         var tags = from pv1 in vm.PartValues select pv1.ControlledParameters.Tag;
 
@@ -511,8 +510,10 @@ namespace SinTachiePlugin.Control.PartValueList
                     sourcePath = ip.ImageFilePath;
                 else if (param.SourceSelectArg is PsdFileParameter pp)
                     sourcePath = pp.PsdFileInfo.FilePath ?? string.Empty;
+                else if (param.SourceSelectArg is VideoFileParameter vp)
+                    sourcePath = vp.VideoFilePath;
                 else
-                    sourcePath = ((VideoFileParameter)param.SourceSelectArg).VideoFilePath;
+                    return;
 
                 PartValueTemplateEditorDialog dialog = new()
                 {
@@ -524,9 +525,14 @@ namespace SinTachiePlugin.Control.PartValueList
                 if (dialog.SelectedTemplate is null)
                     return;
 
-                BeginEdit?.Invoke(this, EventArgs.Empty);
-                selected.ControlledParameters = new(dialog.SelectedTemplate.Param);
-                EndEdit?.Invoke(this, EventArgs.Empty);
+                if (DataContext is PartValueListViewModel vm)
+                {
+                    BeginEdit?.Invoke(this, EventArgs.Empty);
+                    selected.ControlledParameters = new(dialog.SelectedTemplate.Param);
+                    vm.SetProperties();
+                    vm.CopyToOtherItems();
+                    EndEdit?.Invoke(this, EventArgs.Empty);
+                }
             }
         }
 

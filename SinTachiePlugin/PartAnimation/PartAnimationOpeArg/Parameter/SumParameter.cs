@@ -1,4 +1,4 @@
-﻿using SinTachiePlugin.Draw;
+using SinTachiePlugin.Draw;
 using SinTachiePlugin.PartAnimation.PartAnimationOpeArg.Argument.Abrir;
 using SinTachiePlugin.PartAnimation.PartAnimationOpeArg.Argument.Cerrar;
 using SinTachiePlugin.Properties;
@@ -33,7 +33,7 @@ namespace SinTachiePlugin.PartAnimation.PartAnimationOpeArg.Parameter
             double a = fl.GetValue(Abrir, fps) / 100;
             double b = fl.GetValue(Cerrar, fps) / 100;
 
-            return PartAnimationResultA.FromVolume(a * b);
+            return PartAnimationResultA.FromVolume(a + b);
         }
 
         public SumParameter()

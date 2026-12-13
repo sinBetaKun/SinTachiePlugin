@@ -1,4 +1,4 @@
-﻿using System.IO;
+using System.IO;
 using Vortice.Direct2D1;
 using YukkuriMovieMaker.Commons;
 using YukkuriMovieMaker.Plugin;
@@ -32,12 +32,15 @@ namespace SinTachiePlugin.Draw.DataAndOutput
 
         public TimeSpan GetValidTimeSpan(TimeSpan time, bool loop)
         {
-            if (_source is null)
+            if (_source is null || _source.Duration.Ticks <= 0)
                 return TimeSpan.Zero;
-            else if (time.Ticks > _source.Duration.Ticks && !loop)
-                return TimeSpan.FromTicks(_source.Duration.Ticks - 1);
-            else
-                return TimeSpan.FromTicks(time.Ticks % _source.Duration.Ticks);
+
+            long durationTicks = _source.Duration.Ticks;
+            if (time.Ticks < 0)
+                return TimeSpan.Zero;
+            if (time.Ticks >= durationTicks && !loop)
+                return TimeSpan.FromTicks(durationTicks - 1);
+            return TimeSpan.FromTicks(time.Ticks % durationTicks);
         }
 
         public void Update(TimeSpan time)

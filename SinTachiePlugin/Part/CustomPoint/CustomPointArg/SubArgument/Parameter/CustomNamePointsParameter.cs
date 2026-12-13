@@ -1,4 +1,4 @@
-﻿using SinTachiePlugin.Control.CustomNamePointList;
+using SinTachiePlugin.Control.CustomNamePointList;
 using SinTachiePlugin.Part.CustomPoint.CustomPointArg.SubArgument.Argument.Points;
 using System.Collections.Immutable;
 using System.ComponentModel.DataAnnotations;
@@ -35,7 +35,7 @@ namespace SinTachiePlugin.Part.CustomPoint.CustomPointArg.SubArgument.Parameter
             return clone;
         }
 
-        protected override IEnumerable<IAnimatable> GetAnimatables() => [];
+        protected override IEnumerable<IAnimatable> GetAnimatables() => [.. Points];
 
         protected override void SaveSharedData(SharedDataStore store)
         {

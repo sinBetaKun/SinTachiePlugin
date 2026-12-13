@@ -1,4 +1,4 @@
-﻿using SinTachiePlugin.Part;
+using SinTachiePlugin.Part;
 using SinTachiePlugin.Part.LayerInformation.SourceSelectArg.Parameter;
 
 namespace SinTachiePlugin.Control.PartValueList
@@ -141,6 +141,9 @@ namespace SinTachiePlugin.Control.PartValueList
                 Parent.Children.InsertRange(i_0 + 1, list);
             }
 
+            foreach (ValueTreeNode n_0 in list)
+                n_0.Parent = Parent;
+
             return false;
         }
 
@@ -160,7 +163,7 @@ namespace SinTachiePlugin.Control.PartValueList
                 n_l0.Add(n_0);
                 int i_1 = pv_0.ParentIndex;
 
-                if (i_1 >= 0)
+                if (i_1 >= 0 && i_1 < n_l0.Count - 1)
                 {
                     n_l0[i_1].Children.Add(n_0);
                     n_l1.Add(n_0);

@@ -1,4 +1,4 @@
-﻿using SinTachiePlugin.CharacterAsset;
+using SinTachiePlugin.CharacterAsset;
 using SinTachiePlugin.Part;
 using System.Collections.Immutable;
 using YukkuriMovieMaker.Commons;
@@ -15,12 +15,12 @@ namespace SinTachiePlugin.ShapePludin
             set
             {
                 Set(ref field, value);
-                AssetsChanged?.Invoke(null, EventArgs.Empty);
+                AssetsChanged?.Invoke(this, EventArgs.Empty);
             }
         } = [];
 
         public event EventHandler? AssetsChanged;
 
-        protected override IEnumerable<IAnimatable> GetAnimatables() => [.. PartValues];
+        protected override IEnumerable<IAnimatable> GetAnimatables() => [.. PartValues, .. Assets];
     }
 }

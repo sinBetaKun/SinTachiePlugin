@@ -1,4 +1,4 @@
-﻿using SinTachiePlugin.Enums;
+using SinTachiePlugin.Enums;
 using SinTachiePlugin.Informations;
 using SinTachiePlugin.PartAnimation.PartAnimationOpeArg;
 using SinTachiePlugin.Properties;
@@ -33,6 +33,9 @@ namespace SinTachiePlugin.Draw.PartAnimation
                     // 次元別にPartAnimationArgを整理
                     foreach (PartAnimationArg paa_0 in paa_l0)
                     {
+                        if (paa_0.Index < 0)
+                            continue;
+
                         // 値が指定されず飛ばされたｱﾆﾒｰｼｮﾝﾚｲﾔｰ次元軸の情報を埋める。
                         while (paa_l1.Count <= paa_0.Index)
                             paa_l1.Add(null);

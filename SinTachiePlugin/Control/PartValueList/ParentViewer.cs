@@ -1,4 +1,4 @@
-﻿using SinTachiePlugin.Part.LayerInformation.SourceSelectArg;
+using SinTachiePlugin.Part.LayerInformation.SourceSelectArg;
 using SinTachiePlugin.Part.LayerInformation.SourceSelectArg.Argument.Parent;
 using SinTachiePlugin.Properties;
 using System.ComponentModel;
@@ -18,6 +18,11 @@ namespace SinTachiePlugin.Control.PartValueList
         {
             InitializeUI();
             DataContextChanged += MainArgChanged;
+            Unloaded += (_, _) =>
+            {
+                if (_mainArg is not null)
+                    _mainArg.PropertyChanged -= SourceSelectPropChanged;
+            };
         }
 
         private void InitializeUI()
@@ -54,6 +59,8 @@ namespace SinTachiePlugin.Control.PartValueList
             if (DataContext is not SourceSelectArgBase param_0)
             {
                 _mainArg = null;
+                _parent = string.Empty;
+                _panel.Visibility = Visibility.Collapsed;
                 return;
             }
 
@@ -73,7 +80,11 @@ namespace SinTachiePlugin.Control.PartValueList
                 return;
 
             if (_mainArg is not IParentParameter param_0)
+            {
+                _parent = string.Empty;
+                _panel.Visibility = Visibility.Collapsed;
                 return;
+            }
 
             if (_parent != param_0.Parent)
             {

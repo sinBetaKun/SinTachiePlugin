@@ -1,4 +1,4 @@
-﻿using System.Buffers;
+using System.Buffers;
 using System.IO;
 using Windows.Storage.Streams;
 using YukkuriMovieMaker.Plugin;
@@ -42,21 +42,28 @@ namespace SinTachiePlugin.Draw.DataAndOutput
         {
             if (_source is null)
                 return;
+            fluency = Math.Max(0, fluency);
+            int sampleCount = fluency + 1;
             Time = time;
             _source.Seek(time);
-            float[] f_a0 = ArrayPool<float>.Shared.Rent(fluency + 1);
+            float[] f_a0 = ArrayPool<float>.Shared.Rent(sampleCount);
 
             try
             {
-                _source.Read(f_a0, 0, fluency + 1);
-                Value = MathF.Sqrt(f_a0.Sum(x => x * x) / (fluency + 1));
+                int read = _source.Read(f_a0, 0, sampleCount);
+                double sum = 0;
+                int count = Math.Min(read, sampleCount);
+                for (int i = 0; i < count; i++)
+                    sum += f_a0[i] * f_a0[i];
+                Value = count > 0 ? MathF.Sqrt((float)(sum / count)) : 0f;
             }
             finally
             {
                 ArrayPool<float>.Shared.Return(f_a0);
             }
 
-            _nextTime = time + TimeSpan.FromSeconds((double)(fluency + 1) / _source.Hz);
+            if (_source.Hz > 0)
+                _nextTime = time + TimeSpan.FromSeconds((double)sampleCount / _source.Hz);
         }
 
         public void Dispose()

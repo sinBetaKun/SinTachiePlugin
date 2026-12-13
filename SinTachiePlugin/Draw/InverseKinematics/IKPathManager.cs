@@ -1,4 +1,4 @@
-﻿using SinTachiePlugin.Draw.ParamGroupOfPartNode;
+using SinTachiePlugin.Draw.ParamGroupOfPartNode;
 using SinTachiePlugin.Draw.PointParam;
 using SinTachiePlugin.Enums;
 using System.Collections.Immutable;
@@ -177,15 +177,17 @@ namespace SinTachiePlugin.Draw.InverseKinematics
                 float d_4theta1_0, d_4theta2_0;
                 Vector3 vec_4r2j_2;
 
-                if (d_4L1 + d_4L2 < d_4L0)
+                if (d_4L1 <= 0.0f || d_4L2 <= 0.0f || d_4L0 <= 0.0f || d_4L1 + d_4L2 < d_4L0)
                 {
                     d_4theta1_0 = d_4gamma;
                     d_4theta2_0 = 0.0f;
                     vec_4r2j_2 = new(d_4L1 * MathF.Cos(d_4gamma), d_4L1 * MathF.Sin(d_4gamma), 0.0f);
                 }
                 else {
-                    float d_4alpha = MathF.Acos((d_4L1 * d_4L1 + d_4L2 * d_4L2 - d_4L0 * d_4L0) / (2.0f * d_4L1 * d_4L2));
-                    float d_4beta = MathF.Acos((d_4L1 * d_4L1 - d_4L2 * d_4L2 + d_4L0 * d_4L0) / (2.0f * d_4L1 * d_4L0));
+                    float cosAlpha = Math.Clamp((d_4L1 * d_4L1 + d_4L2 * d_4L2 - d_4L0 * d_4L0) / (2.0f * d_4L1 * d_4L2), -1.0f, 1.0f);
+                    float cosBeta = Math.Clamp((d_4L1 * d_4L1 - d_4L2 * d_4L2 + d_4L0 * d_4L0) / (2.0f * d_4L1 * d_4L0), -1.0f, 1.0f);
+                    float d_4alpha = MathF.Acos(cosAlpha);
+                    float d_4beta = MathF.Acos(cosBeta);
                     float d_4theta1_1 = d_4gamma - d_4beta;
                     float d_4theta1_2 = d_4gamma + d_4beta;
                     d_4theta2_0 = MathF.PI - d_4alpha;

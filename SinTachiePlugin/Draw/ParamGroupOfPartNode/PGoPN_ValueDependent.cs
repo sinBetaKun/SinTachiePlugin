@@ -1,4 +1,4 @@
-﻿using SinTachiePlugin.Enums;
+using SinTachiePlugin.Enums;
 using SinTachiePlugin.Part;
 using SinTachiePlugin.Part.ValueDependent.ValueDependentArg.Parameter;
 using SinTachiePlugin.Part.ValueDependent.ValueDependentArg.SubArgument.Parameter;
@@ -56,7 +56,7 @@ namespace SinTachiePlugin.Draw.ParamGroupOfPartNode
                                 if (cmp.Camera != ValueDependentMode.DontOverride)
                                     Camera = cmp.Camera == ValueDependentMode.On;
                                 if (cmp.UnlazyEffect != ValueDependentMode.DontOverride)
-                                    UnlazyEffect = cmp.UnlazyEffect == ValueDependentMode.DontOverride;
+                                    UnlazyEffect = cmp.UnlazyEffect == ValueDependentMode.On;
                             }
 
                             break;

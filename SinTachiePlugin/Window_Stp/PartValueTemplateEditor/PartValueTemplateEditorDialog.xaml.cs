@@ -1,4 +1,4 @@
-﻿using SinTachiePlugin.Informations;
+using SinTachiePlugin.Informations;
 using SinTachiePlugin.Part;
 using SinTachiePlugin.Parts;
 using SinTachiePlugin.Properties;
@@ -26,6 +26,7 @@ namespace SinTachiePlugin.Window_Stp.PartValueTemplateEditor
             SelectedTemplate = null;
             ReadButton.IsEnabled = false;
             OverwriteButton.IsEnabled = false;
+            RenameButton.IsEnabled = false;
             DeleteButton.IsEnabled = false;
             TemplateList.SelectedIndex = -1;
         }
@@ -102,13 +103,16 @@ namespace SinTachiePlugin.Window_Stp.PartValueTemplateEditor
 
         private void ReadButton_Click(object sender, RoutedEventArgs e)
         {
+            if (TemplateList.SelectedIndex < 0 || TemplateList.SelectedIndex >= _templateListSource.Count)
+                return;
+
             SelectedTemplate = _templateListSource[TemplateList.SelectedIndex];
             Close();
         }
 
         private void OverwriteButton_Click(object sender, RoutedEventArgs e)
         {
-            if (_partSourceInfo is null || PartValue is null)
+            if (_partSourceInfo is null || PartValue is null || TemplateList.SelectedIndex < 0 || TemplateList.SelectedIndex >= _templateListSource.Count)
                 return;
 
             string message =
@@ -126,7 +130,7 @@ namespace SinTachiePlugin.Window_Stp.PartValueTemplateEditor
 
         private void RenameButton_Click(object sender, RoutedEventArgs e)
         {
-            if (PartValue is null || _partSourceInfo is null)
+            if (PartValue is null || _partSourceInfo is null || TemplateList.SelectedIndex < 0 || TemplateList.SelectedIndex >= _templateListSource.Count)
                 return;
 
             string[] templateNames = [.. _templateListSource.Select(t => t.Name)];
@@ -153,7 +157,7 @@ namespace SinTachiePlugin.Window_Stp.PartValueTemplateEditor
 
         private void DeleteButton_Click(object sender, RoutedEventArgs e)
         {
-            if (_partSourceInfo is null)
+            if (_partSourceInfo is null || TemplateList.SelectedIndex < 0 || TemplateList.SelectedIndex >= _templateListSource.Count)
                 return;
 
             string message =
@@ -176,12 +180,14 @@ namespace SinTachiePlugin.Window_Stp.PartValueTemplateEditor
             {
                 ReadButton.IsEnabled = true;
                 OverwriteButton.IsEnabled = true;
+                RenameButton.IsEnabled = true;
                 DeleteButton.IsEnabled = true;
             }
             else
             {
                 ReadButton.IsEnabled = false;
                 OverwriteButton.IsEnabled = false;
+                RenameButton.IsEnabled = false;
                 DeleteButton.IsEnabled = false;
             }
         }

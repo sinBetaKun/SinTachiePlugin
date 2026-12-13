@@ -1,4 +1,4 @@
-﻿using SinTachiePlugin.Draw;
+using SinTachiePlugin.Draw;
 using SinTachiePlugin.PartAnimation.PartAnimationOpeArg.Argument.Abrir;
 using SinTachiePlugin.PartAnimation.PartAnimationOpeArg.Argument.AudioFilePath;
 using SinTachiePlugin.PartAnimation.PartAnimationOpeArg.Argument.Cerrar;
@@ -81,8 +81,8 @@ namespace SinTachiePlugin.PartAnimation.PartAnimationOpeArg.Parameter
         public override PartAnimationResultA GetResult(TachieSourceDescription desc)
         {
             FrameAndLength fl = new(desc);
-            double open = fl.GetValue(Abrir, desc.FPS);
-            double close = fl.GetValue(Cerrar, desc.FPS);
+            double open = fl.GetValue(Abrir, desc.FPS) / 100.0;
+            double close = fl.GetValue(Cerrar, desc.FPS) / 100.0;
 
             return PartAnimationResultA.FromVolume(close + (open - close) * _volume);
         }
@@ -99,8 +99,11 @@ namespace SinTachiePlugin.PartAnimation.PartAnimationOpeArg.Parameter
                 ContentOffset = startFrameNumberParam.ContentOffset;
             if (origin is IPlaybackSpeedParameter playbackSpeedParameter)
                 PlaybackSpeed = playbackSpeedParameter.PlaybackSpeed;
-            if (origin is IPlaybackLoopParameter playbackLoopParameter)
-                PlaybackLoop = playbackLoopParameter.PlaybackLoop;
+            if (origin is AudioFileParameter audioParam)
+            {
+                Fluency = audioParam.Fluency;
+                AudioTrackIndex = audioParam.AudioTrackIndex;
+            }
         }
 
         public override PartAnimationOpeArgBase GetClone()
@@ -125,7 +128,7 @@ namespace SinTachiePlugin.PartAnimation.PartAnimationOpeArg.Parameter
         public IEnumerable<TimelineResource> GetResources()
         {
             if (!string.IsNullOrWhiteSpace(AudioFilePath))
-                if (TimelineResource.TryParseFromPath(AudioFilePath, TimelineResourceType.Image, out TimelineResource? tr_0))
+                if (TimelineResource.TryParseFromPath(AudioFilePath, TimelineResourceType.Audio, out TimelineResource? tr_0))
                     yield return tr_0;
         }
 

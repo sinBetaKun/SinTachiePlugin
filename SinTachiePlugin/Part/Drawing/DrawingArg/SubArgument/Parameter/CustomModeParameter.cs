@@ -1,4 +1,4 @@
-﻿using SinTachiePlugin.Enums;
+using SinTachiePlugin.Enums;
 using SinTachiePlugin.Part.Drawing.DrawingArg.SubArgument.Argument.CustomMode;
 using SinTachiePlugin.Part.Drawing.DrawingArg.SubArgument.Argument.Values;
 using SinTachiePlugin.Properties;
@@ -142,7 +142,7 @@ namespace SinTachiePlugin.Part.Drawing.DrawingArg.SubArgument.Parameter
             return clone;
         }
 
-        protected override IEnumerable<IAnimatable> GetAnimatables() => [X, Y, Z, Opacity, Zoom, Rotation, Invert, Priority];
+        protected override IEnumerable<IAnimatable> GetAnimatables() => [X, Y, Z, Opacity, Zoom, Zoom_X, Zoom_Y, Rotation, Invert, Priority];
 
         protected override void SaveSharedData(SharedDataStore store)
         {

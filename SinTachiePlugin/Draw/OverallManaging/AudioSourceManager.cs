@@ -1,4 +1,4 @@
-﻿using SinTachiePlugin.Draw.DataAndOutput;
+using SinTachiePlugin.Draw.DataAndOutput;
 
 namespace SinTachiePlugin.Draw.OverallManaging
 {
@@ -27,19 +27,29 @@ namespace SinTachiePlugin.Draw.OverallManaging
             if (do_a0.Length == 0)
             {
                 do_0 = new(path, trackIndex, fluency);
+                if (string.IsNullOrEmpty(do_0.FilePath) || do_0.Duration.Ticks <= 0)
+                {
+                    do_0.Dispose();
+                    return 0f;
+                }
 
                 if (time < do_0.Duration)
                     ts_0 = time;
                 else if (loop)
                     ts_0 = TimeSpan.FromTicks(time.Ticks % do_0.Duration.Ticks);
                 else
+                {
+                    do_0.Dispose();
                     return 0f;
+                }
 
                 _dos.Add(do_0);
             }
             else
             {
                 do_0 = do_a0[0];
+                if (do_0.Duration.Ticks <= 0)
+                    return 0f;
 
                 if (time < do_0.Duration)
                     ts_0 = time;
@@ -62,7 +72,7 @@ namespace SinTachiePlugin.Draw.OverallManaging
                     {
                         ts_1 = time;
                     }
-                    else if (loop)
+                    else if (loop && ts_0.Ticks > 0)
                     {
                         ts_1 = TimeSpan.FromTicks(time.Ticks % ts_0.Ticks);
                     }
@@ -90,15 +100,30 @@ namespace SinTachiePlugin.Draw.OverallManaging
                 }
                 else
                 {
-                    TimeSpan ts_2 = do_a0[0].Time;
-
-                    for (int i_0 = 1; i_0 < do_l0.Count; i_0++)
+                    AudioDataAndOutput[] unoccupied = [.. do_a0.Where(x => !x.Occupied)];
+                    if (unoccupied.Length > 0)
                     {
-                        if (ts_2 < do_a0[i_0].Time)
+                        do_0 = unoccupied[0];
+                        TimeSpan ts_2 = do_0.Time;
+
+                        for (int i_0 = 1; i_0 < unoccupied.Length; i_0++)
                         {
-                            ts_2 = do_a0[i_0].Time;
-                            do_0 = do_a0[i_0];
+                            if (ts_2 < unoccupied[i_0].Time)
+                            {
+                                ts_2 = unoccupied[i_0].Time;
+                                do_0 = unoccupied[i_0];
+                            }
                         }
+                    }
+                    else
+                    {
+                        do_0 = new(path, trackIndex, fluency);
+                        if (string.IsNullOrEmpty(do_0.FilePath))
+                        {
+                            do_0.Dispose();
+                            return 0f;
+                        }
+                        _dos.Add(do_0);
                     }
                 }
             }

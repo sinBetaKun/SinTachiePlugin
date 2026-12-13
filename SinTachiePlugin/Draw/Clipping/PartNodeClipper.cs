@@ -1,4 +1,4 @@
-﻿using Vortice.Direct2D1;
+using Vortice.Direct2D1;
 using Vortice.Direct2D1.Effects;
 using YukkuriMovieMaker.Commons;
 
@@ -72,16 +72,19 @@ namespace SinTachiePlugin.Draw.Clipping
                     if (Destination.OutputChanged)
                     {
                         _effect.SetInput(0, Destination.Output, true);
+                        OutputChanged = true;
                     }
 
                     if (_mask != ms)
                     {
                         _mask = ms;
                         _effect.SetInput(1, ms.Output, true);
+                        OutputChanged = true;
                     }
                     else if (ms.OutputChanged)
                     {
                         _effect.SetInput(1, ms.Output, true);
+                        OutputChanged = true;
                     }
                 }
             }

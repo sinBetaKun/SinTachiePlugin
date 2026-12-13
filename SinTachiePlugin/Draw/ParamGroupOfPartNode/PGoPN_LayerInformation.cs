@@ -1,4 +1,4 @@
-﻿using SinTachiePlugin.Enums;
+using SinTachiePlugin.Enums;
 using SinTachiePlugin.Part;
 using SinTachiePlugin.Part.LayerInformation.ClippingArg.Argument.TagToClipTo;
 using SinTachiePlugin.Part.LayerInformation.InsertArg.Argument.InsertPosition;
@@ -91,6 +91,9 @@ namespace SinTachiePlugin.Draw.ParamGroupOfPartNode
             pg.ClippingMode = ClippingMode;
             pg.TagToClipTo = TagToClipTo;
             pg.Parent = Parent;
+            pg.InsertDefineMode = InsertDefineMode;
+            pg.TagToInsert = TagToInsert;
+            pg.InsertPosition = InsertPosition;
         }
 
         public PartNodeComparateResult Comparate(PGoPN_LayerInformation pg)

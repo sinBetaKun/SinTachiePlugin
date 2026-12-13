@@ -1,4 +1,4 @@
-﻿using SinTachiePlugin.Enums;
+using SinTachiePlugin.Enums;
 using SinTachiePlugin.Part.LayerInformation.ClippingArg;
 using SinTachiePlugin.Part.LayerInformation.ClippingArg.Parameter;
 using SinTachiePlugin.Part.LayerInformation.InsertArg;
@@ -58,7 +58,7 @@ namespace SinTachiePlugin.Part.LayerInformation.SourceSelectArg.Parameter
         [DefaultValue(100)]
         [Range(0, 99999)]
         public double PlaybackSpeed { get => _playbackSpeed; set => Set(ref _playbackSpeed, value); }
-        private double _playbackSpeed = 1.0;
+        private double _playbackSpeed = 100.0;
 
         [Display(Name = nameof(TextResource.PartParam_LayerInfo_SourceSelectArg_StartFrameNumber), ResourceType = typeof(TextResource))]
         [FrameNumberEditor]

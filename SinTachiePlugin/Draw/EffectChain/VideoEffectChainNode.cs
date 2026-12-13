@@ -1,4 +1,4 @@
-﻿using System.Collections.Immutable;
+using System.Collections.Immutable;
 using Vortice.Direct2D1;
 using YukkuriMovieMaker.Commons;
 using YukkuriMovieMaker.Player.Video;
@@ -12,6 +12,7 @@ namespace SinTachiePlugin.Draw.EffectChain
         private readonly IGraphicsDevicesAndContext _devices;
         private readonly ID2D1Bitmap _empty;
         private ImmutableList<SubChainNode> _chain = [];
+        private ID2D1Image? _prevInput;
 
         public ID2D1Image Output { get; private set; }
 
@@ -54,10 +55,10 @@ namespace SinTachiePlugin.Draw.EffectChain
 
                         if (b_0)
                             b_1 = true;
-                        else if(i_0 == 0)
-                            b_1 = scn_0 is null;
+                        else if (i_0 == 0)
+                            b_1 = scn_0 is not null || _prevInput != img_0;
                         else
-                            b_1 = scn_0 == _chain[i_0 - 1];
+                            b_1 = scn_0 != _chain[i_0 - 1];
                     }
 
                     if (b_1)
@@ -77,6 +78,7 @@ namespace SinTachiePlugin.Draw.EffectChain
                 scn_1.Dispose();
 
             Output = img_0;
+            _prevInput = input;
             _chain = [.. scn_l0];
 
             return dd_0;

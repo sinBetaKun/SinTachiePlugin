@@ -1,4 +1,4 @@
-﻿using SinTachiePlugin.Enums;
+using SinTachiePlugin.Enums;
 using SinTachiePlugin.Part.LayerInformation.ClippingArg;
 using SinTachiePlugin.Part.LayerInformation.ClippingArg.Parameter;
 using SinTachiePlugin.Part.LayerInformation.InsertArg;
@@ -113,7 +113,7 @@ namespace SinTachiePlugin.Part.LayerInformation.SourceSelectArg.Parameter
 
         public override IEnumerable<string> GetFiles()
         {
-            foreach (string st in PsdFileInfo.GetFiles().Where(x => string.IsNullOrWhiteSpace(x)))
+            foreach (string st in PsdFileInfo.GetFiles().Where(x => !string.IsNullOrWhiteSpace(x)))
                 yield return st;
 
             foreach (string st in PartAnimationValueArg.GetFiles())
@@ -135,7 +135,7 @@ namespace SinTachiePlugin.Part.LayerInformation.SourceSelectArg.Parameter
                 yield return tr;
         }
 
-        protected override IEnumerable<IAnimatable> GetAnimatables() => [ClippingArg, InsertArg, PartAnimationValueArg];
+        protected override IEnumerable<IAnimatable> GetAnimatables() => [PsdFileInfo, ClippingArg, InsertArg, PartAnimationValueArg];
 
         protected override void SaveSharedData(SharedDataStore store)
         {

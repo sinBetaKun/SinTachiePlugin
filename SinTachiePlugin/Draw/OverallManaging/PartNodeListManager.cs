@@ -1,4 +1,4 @@
-﻿using SinTachiePlugin.Draw.Clipping;
+using SinTachiePlugin.Draw.Clipping;
 using SinTachiePlugin.Draw.InverseKinematics;
 using SinTachiePlugin.Draw.MultiPartBlend;
 using SinTachiePlugin.Draw.PartAnimation;
@@ -187,7 +187,7 @@ namespace SinTachiePlugin.Draw.OverallManaging
             {
                 string s_4prt_0 = pn_0.Params.LayerInformationGroup.Parent;
 
-                if (string.IsNullOrEmpty(pn_0.Tag) || Overall.FirstOrDefault(x => x.Tag == s_4prt_0) is not PartNode pn_1)
+                if (string.IsNullOrEmpty(s_4prt_0) || Overall.FirstOrDefault(x => x.Tag == s_4prt_0) is not PartNode pn_1)
                 {
                     break;
                 }
