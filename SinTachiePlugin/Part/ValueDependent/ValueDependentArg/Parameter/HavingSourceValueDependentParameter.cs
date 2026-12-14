@@ -1,4 +1,4 @@
-﻿using SinTachiePlugin.Enums;
+using SinTachiePlugin.Enums;
 using SinTachiePlugin.Part.ValueDependent.ValueDependentArg.Argument.ModeMaster;
 using SinTachiePlugin.Part.ValueDependent.ValueDependentArg.Argument.SubArg;
 using SinTachiePlugin.Part.ValueDependent.ValueDependentArg.SubArgument;
@@ -51,7 +51,7 @@ namespace SinTachiePlugin.Part.ValueDependent.ValueDependentArg.Parameter
             return clone;
         }
 
-        protected override IEnumerable<IAnimatable> GetAnimatables() => [];
+        protected override IEnumerable<IAnimatable> GetAnimatables() => [SubArg];
 
         protected override void SaveSharedData(SharedDataStore store)
         {

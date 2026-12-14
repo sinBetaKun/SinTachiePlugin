@@ -1,4 +1,4 @@
-﻿using SinTachiePlugin.CharacterAsset;
+using SinTachiePlugin.CharacterAsset;
 using SinTachiePlugin.Control.PartValueList;
 using SinTachiePlugin.Part;
 using SinTachiePlugin.ShapePludin.PartsListControllerForShape;
@@ -54,7 +54,7 @@ namespace SinTachiePlugin.ShapePludin
             return new ShapeOfSinTachieSource(devices, this);
         }
 
-        protected override IEnumerable<IAnimatable> GetAnimatables() => [.. PartValuesAndAssets.PartValues];
+        protected override IEnumerable<IAnimatable> GetAnimatables() => [PartValuesAndAssets];
 
         protected override void LoadSharedData(SharedDataStore store)
         {
@@ -79,7 +79,11 @@ namespace SinTachiePlugin.ShapePludin
 
             public void CopyTo(ShapeParameterOfSinTachie parameter)
             {
-                parameter.PartValuesAndAssets = PartValuesAndAssets;
+                parameter.PartValuesAndAssets = new()
+                {
+                    Assets = [.. PartValuesAndAssets.Assets.Select(x => new CharacterAssetsData(x))],
+                    PartValues = [.. PartValuesAndAssets.PartValues.Select(x => new PartValue(x))]
+                };
             }
         }
     }

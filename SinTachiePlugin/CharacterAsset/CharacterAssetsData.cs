@@ -1,4 +1,4 @@
-﻿using SinTachiePlugin.Enums;
+using SinTachiePlugin.Enums;
 using SinTachiePlugin.Informations;
 using SinTachiePlugin.Properties;
 using System.Collections.Immutable;
@@ -55,15 +55,15 @@ namespace SinTachiePlugin.CharacterAsset
             if (Path == path || string.IsNullOrEmpty(path))
                 return;
 
-            if (!ObsoletePaths.Contains(path))
-                return;
-
-            MessageBoxResult dr_0 = SinTachieDialog.GetYESorNO(
-                TextResource.CharacterAssetsData_AskSubscribeObsoletePath);
-
-            if (dr_0 == MessageBoxResult.Yes)
+            if (!string.IsNullOrEmpty(Path) && !ObsoletePaths.Contains(Path))
             {
-                ObsoletePaths = ObsoletePaths.Add(path);
+                MessageBoxResult dr_0 = SinTachieDialog.GetYESorNO(
+                    TextResource.CharacterAssetsData_AskSubscribeObsoletePath);
+
+                if (dr_0 == MessageBoxResult.Yes)
+                {
+                    ObsoletePaths = ObsoletePaths.Add(Path);
+                }
             }
 
             Path = path;

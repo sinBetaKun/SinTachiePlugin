@@ -1,4 +1,4 @@
-﻿using SinTachiePlugin.Enums;
+using SinTachiePlugin.Enums;
 using SinTachiePlugin.PartAnimation.PartAnimationOpeArg;
 using System.IO;
 using YukkuriMovieMaker.Settings;
@@ -56,7 +56,8 @@ namespace SinTachiePlugin.PartAnimation.Node.ImageFileNode
                 [..
                 from name2 in dir_0.GetFiles().Select(file => file.Name)
                 where FileSettings.Default.FileExtensions.GetFileType(name2) == FileType.画像
-                where name2.StartsWith(s_1)
+                let nameWithoutExt = Path.GetFileNameWithoutExtension(name2)
+                where nameWithoutExt == s_1 || nameWithoutExt.StartsWith(s_1 + ".", StringComparison.Ordinal)
                 select name2
                 ];
 
@@ -69,8 +70,15 @@ namespace SinTachiePlugin.PartAnimation.Node.ImageFileNode
                 if (Path.GetFileNameWithoutExtension(s_3) is string fileName)
                 {
                     // 代表画像と差分画像それぞれのパスを、姉妹識別子列とともに辞書へ登録
-                    dic_0.Add(s_3, fileName.Split(".")[1..]);
+                    string suffix = fileName.Length > s_1.Length ? fileName[(s_1.Length + 1)..] : string.Empty;
+                    dic_0.Add(s_3, string.IsNullOrEmpty(suffix) ? [] : suffix.Split("."));
                 }
+            }
+
+            if (dic_0.Count == 0)
+            {
+                Root = new(path, 0);
+                return;
             }
 
             // 最大識別子数（ｱﾆﾒｰｼｮﾝﾚｲﾔｰの次元数）
@@ -89,7 +97,7 @@ namespace SinTachiePlugin.PartAnimation.Node.ImageFileNode
                 foreach (var kv in dic_0.Where(x => x.Value.Length == i_1))
                 {
                     // 差分画像のファイルパス
-                    string s_3 = s_0 + "\\" + kv.Key;
+                    string s_3 = Path.Combine(s_0, kv.Key);
                     
                     // 姉妹識別子群
                     string[] s_a1 = kv.Value;

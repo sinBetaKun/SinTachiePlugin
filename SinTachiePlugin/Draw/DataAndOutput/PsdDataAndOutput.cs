@@ -1,4 +1,4 @@
-﻿using PsdParser;
+using PsdParser;
 using System.Collections.Immutable;
 using Vortice.Direct2D1;
 using YukkuriMovieMaker.Commons;
@@ -42,6 +42,7 @@ namespace SinTachiePlugin.Draw.DataAndOutput
                 EnableLayers = list;
                 _psdFolder.SetEnableItems(list);
                 Output?.Dispose();
+                Output = null;
 
                 if (PsdFileSourcePlugin.CreateBitmap(_devices, _psdFolder, Width, Height) is ID2D1Bitmap source)
                 {

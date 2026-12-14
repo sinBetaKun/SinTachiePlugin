@@ -1,4 +1,4 @@
-﻿using SinTachiePlugin.Draw;
+using SinTachiePlugin.Draw;
 using SinTachiePlugin.PartAnimation.PartAnimationOpeArg.Argument.Abrir;
 using SinTachiePlugin.PartAnimation.PartAnimationOpeArg.Argument.Cerrar;
 using SinTachiePlugin.PartAnimation.PartAnimationOpeArg.Argument.Interval;
@@ -53,9 +53,12 @@ namespace SinTachiePlugin.PartAnimation.PartAnimationOpeArg.Parameter
             if (timespan < 0)
                 return PartAnimationResultA.FromVolume(a);
 
-            double transition = fl.GetValue(Transition, fps);
-            double interval = fl.GetValue(Interval, fps);
-            double interval2 = fl.GetValue(SecondaryInterval, fps);
+            double transition = Math.Max(0, fl.GetValue(Transition, fps));
+            double interval = Math.Max(0, fl.GetValue(Interval, fps));
+            double interval2 = Math.Max(0, fl.GetValue(SecondaryInterval, fps));
+            if (transition <= 0 && interval <= 0 && interval2 <= 0)
+                return PartAnimationResultA.FromVolume(a);
+
             Random random = new(_seed);
             double surplus = timespan;
 
@@ -64,13 +67,18 @@ namespace SinTachiePlugin.PartAnimation.PartAnimationOpeArg.Parameter
                 if (surplus > transition)
                 {
                     double interval3 = interval + (interval2 - interval) * random.NextDouble();
-                    surplus -= transition + interval3;
+                    double step = transition + interval3;
+                    if (step <= 0)
+                        return PartAnimationResultA.FromVolume(a);
+                    surplus -= step;
 
                     if (surplus < 0)
                         return PartAnimationResultA.FromVolume(a);
                 }
                 else
                 {
+                    if (transition <= 0)
+                        return PartAnimationResultA.FromVolume(a);
                     double rate = surplus / transition;
                     double b = fl.GetValue(Cerrar, fps) / 100;
                     return PartAnimationResultA.FromVolume(a + (b - a) * rate);
@@ -97,7 +105,7 @@ namespace SinTachiePlugin.PartAnimation.PartAnimationOpeArg.Parameter
             if (origin is IIntervalParameter intervalParam)
                 Interval.CopyFrom(intervalParam.Interval);
             if (origin is ISecondaryIntervalParameter secondaryIntervalParam)
-                Interval.CopyFrom(secondaryIntervalParam.SecondaryInterval);
+                SecondaryInterval.CopyFrom(secondaryIntervalParam.SecondaryInterval);
             if (origin is ITransitionParameter transitionParameter)
                 Transition.CopyFrom(transitionParameter.Transition);
         }

@@ -1,4 +1,4 @@
-﻿using SinTachiePlugin.Enums;
+using SinTachiePlugin.Enums;
 using SinTachiePlugin.Part.LayerInformation.ClippingArg;
 using SinTachiePlugin.Part.LayerInformation.ClippingArg.Parameter;
 using SinTachiePlugin.Part.LayerInformation.InsertArg;
@@ -135,7 +135,7 @@ namespace SinTachiePlugin.Part.LayerInformation.SourceSelectArg.Parameter
         public override IEnumerable<TimelineResource> GetResources()
         {
             if (!string.IsNullOrWhiteSpace(VideoFilePath))
-                if (TimelineResource.TryParseFromPath(VideoFilePath, TimelineResourceType.Image, out TimelineResource? tr))
+                if (TimelineResource.TryParseFromPath(VideoFilePath, TimelineResourceType.Video, out TimelineResource? tr))
                     yield return tr;
         }
 

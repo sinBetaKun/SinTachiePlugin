@@ -1,4 +1,4 @@
-﻿using SinTachiePlugin.Informations;
+using SinTachiePlugin.Informations;
 using SinTachiePlugin.TachiePlugin;
 using YukkuriMovieMaker.Commons;
 using YukkuriMovieMaker.Plugin;
@@ -8,6 +8,11 @@ namespace SinTachiePlugin.Parts
 {
     public class SinTachiePlugin : ITachiePlugin
     {
+        static SinTachiePlugin()
+        {
+            UpdateChecker.StartMonitoring();
+        }
+
         /// <summary>
         /// プラグインの名前
         /// </summary>

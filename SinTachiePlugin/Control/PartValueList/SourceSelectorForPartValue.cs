@@ -1,4 +1,4 @@
-﻿using SinTachiePlugin.Part.LayerInformation.SourceSelectArg;
+using SinTachiePlugin.Part.LayerInformation.SourceSelectArg;
 using SinTachiePlugin.Part.LayerInformation.SourceSelectArg.Argument.ImageFilePath;
 using SinTachiePlugin.Part.LayerInformation.SourceSelectArg.Argument.PsdFileInfo;
 using SinTachiePlugin.Part.LayerInformation.SourceSelectArg.Argument.SceneId;
@@ -103,10 +103,14 @@ namespace SinTachiePlugin.Control.PartValueList
             _fSelector.ShowThumbnail = true;
             _fSelector.FileType = YukkuriMovieMaker.Settings.FileType.画像;
             _fSelector.FileGroup = YukkuriMovieMaker.Settings.FileGroupType.TachieParts;
-            _fSelector.ListupFilter = (x) => (!(from c in Path.GetFileName(x)
-                                                where c == '.'
-                                                select c).Skip(1).Any())
-                                                      && (Path.GetDirectoryName(x) == Path.GetDirectoryName(_fSelector.Value));
+            _fSelector.ListupFilter = (x) =>
+            {
+                string? dir = string.IsNullOrEmpty(_fSelector.Value) ? null : Path.GetDirectoryName(_fSelector.Value);
+                return (!(from c in Path.GetFileName(x)
+                          where c == '.'
+                          select c).Skip(1).Any())
+                       && (Path.GetDirectoryName(x) == dir);
+            };
             _fSelector.SetBinding(
                 FileSelector.ValueProperty,
                 new Binding(nameof(IImageFilePathParameter.ImageFilePath))
@@ -127,8 +131,12 @@ namespace SinTachiePlugin.Control.PartValueList
             _fSelector.ShowThumbnail = false;
             _fSelector.FileType = YukkuriMovieMaker.Settings.FileType.画像;
             _fSelector.FileGroup = YukkuriMovieMaker.Settings.FileGroupType.TachieParts;
-            _fSelector.ListupFilter = (x) => Path.GetExtension(x) == ".psd"
-                                           && (Path.GetDirectoryName(x) == Path.GetDirectoryName(_fSelector.Value));
+            _fSelector.ListupFilter = (x) =>
+            {
+                string? dir = string.IsNullOrEmpty(_fSelector.Value) ? null : Path.GetDirectoryName(_fSelector.Value);
+                return string.Equals(Path.GetExtension(x), ".psd", StringComparison.OrdinalIgnoreCase)
+                       && (Path.GetDirectoryName(x) == dir);
+            };
             _fSelector.SetBinding(
                 FileSelector.ValueProperty,
                 new Binding(
@@ -149,7 +157,11 @@ namespace SinTachiePlugin.Control.PartValueList
             _fSelector.ShowThumbnail = true;
             _fSelector.FileType = YukkuriMovieMaker.Settings.FileType.動画;
             _fSelector.FileGroup = YukkuriMovieMaker.Settings.FileGroupType.TachieParts;
-            _fSelector.ListupFilter = (x) => Path.GetDirectoryName(x) == Path.GetDirectoryName(_fSelector.Value);
+            _fSelector.ListupFilter = (x) =>
+            {
+                string? dir = string.IsNullOrEmpty(_fSelector.Value) ? null : Path.GetDirectoryName(_fSelector.Value);
+                return Path.GetDirectoryName(x) == dir;
+            };
             _fSelector.SetBinding(
                 FileSelector.ValueProperty,
                 new Binding(nameof(IVideoFilePathParameter.VideoFilePath))

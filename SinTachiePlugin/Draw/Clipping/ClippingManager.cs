@@ -1,4 +1,4 @@
-﻿using SinTachiePlugin.Draw.ParamGroupOfPartNode;
+using SinTachiePlugin.Draw.ParamGroupOfPartNode;
 using SinTachiePlugin.Enums;
 using System.Collections.Immutable;
 using YukkuriMovieMaker.Commons;
@@ -97,7 +97,7 @@ namespace SinTachiePlugin.Draw.Clipping
             pnc_l0.AddRange(pn_a0.Except(pnc_l0.Select(x => x.Destination)).Select(x => new PartNodeClipper(_devices, x)));
             List<PartNodeClipper> pnc_l2 = []; // 最終的なクリッパーリスト
 
-            foreach (ClippingTuple ct_0 in ct_l3.OrderBy(x => pn_a0.IndexOf(x.Destination)))
+            foreach (ClippingTuple ct_0 in ct_l3)
             {
                 PartNodeClipper pnc_0 = pnc_l0.First(x => x.Destination == ct_0.Destination);
                 pnc_l2.Add(pnc_0);
@@ -113,7 +113,7 @@ namespace SinTachiePlugin.Draw.Clipping
             }
 
             pnc_l1.ForEach(x => x.Dispose());
-            Clippers = [.. pnc_l2];
+            Clippers = [.. pnc_l2.OrderBy(x => Array.IndexOf(pn_a0, x.Destination))];
         }
 
         public void Dispose()

@@ -1,4 +1,4 @@
-﻿using SinTachiePlugin.CharacterAsset;
+using SinTachiePlugin.CharacterAsset;
 using SinTachiePlugin.Enums;
 using SinTachiePlugin.Informations;
 using SinTachiePlugin.Part;
@@ -192,8 +192,22 @@ namespace SinTachiePlugin.Control.PartValueList
         public void CopyToOtherItems()
         {
             var otherProperties = _properties.Skip(1);
-            foreach (var property in otherProperties)
-                property.SetValue(PartValues.Select(pv => new PartValue(pv)).ToImmutableList());
+            if (_isShape)
+            {
+                foreach (var property in otherProperties)
+                {
+                    property.SetValue(new PartValuesAndAssets()
+                    {
+                        Assets = [.. Assets.Select(a => new CharacterAsset.CharacterAssetsData(a))],
+                        PartValues = [.. PartValues.Select(pv => new PartValue(pv))]
+                    });
+                }
+            }
+            else
+            {
+                foreach (var property in otherProperties)
+                    property.SetValue(PartValues.Select(pv => new PartValue(pv)).ToImmutableList());
+            }
         }
 
         public void SetProperties()
@@ -237,7 +251,7 @@ namespace SinTachiePlugin.Control.PartValueList
                 list1.AddRange(list2);
                 index2 += list2.Count + 1;
 
-                if (index2 == PartValues.Count)
+                if (index2 >= PartValues.Count)
                     break;
             }
 
@@ -267,7 +281,7 @@ namespace SinTachiePlugin.Control.PartValueList
             List<ValueTreeNode> n_l0 = ValueTreeNode.GetTree(PartValues);
             List<ValueTreeNode> n_l1 = ValueTreeNode.GetTree(items);
 
-            if (selectedIndex < 0)
+            if (selectedIndex < 0 || selectedIndex >= Source.Count)
             {
                 n_l0.AddRange(n_l1);
             }
@@ -387,6 +401,8 @@ namespace SinTachiePlugin.Control.PartValueList
         public void MoveUpItems(List<PartValue> items)
         {
             (List<ValueTreeNode> n_l0, List<ValueTreeNode> n_l1) = FindSelectedNodes([.. items]);
+            if (n_l1.Count == 0)
+                return;
             List<ValueTreeNode> n_l2 = n_l1.First().Parent?.Children ?? n_l0;
 
             for (int i = 1; i < n_l2.Count && n_l1.Count > 0; i++)
@@ -409,6 +425,8 @@ namespace SinTachiePlugin.Control.PartValueList
         public void MoveDownItems(List<PartValue> items)
         {
             (List<ValueTreeNode> n_l0, List<ValueTreeNode> n_l1) = FindSelectedNodes([.. items]);
+            if (n_l1.Count == 0)
+                return;
             List<ValueTreeNode> n_l2 = n_l1.First().Parent?.Children ?? n_l0;
 
             for (int i = n_l2.Count - 2; i >= 0 && n_l1.Count > 0; i--)
@@ -443,6 +461,12 @@ namespace SinTachiePlugin.Control.PartValueList
         public void Dispose()
         {
             _item.PropertyChanged -= Item_PropertyChanged;
+
+            if (CharacterParameter is not null)
+                CharacterParameter.PropertyChanged -= CharacterParameterChanged;
+
+            foreach (var pv in _parts)
+                pv.ControlledParameters.LayerTypeChanged -= ExtractFromBrokenGroup;
 
             if (_partValuesAndAssets is not null)
                 _partValuesAndAssets.AssetsChanged -= RootOfShapeChanged;

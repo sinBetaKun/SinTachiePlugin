@@ -1,4 +1,4 @@
-﻿using SinTachiePlugin.Draw;
+using SinTachiePlugin.Draw;
 using SinTachiePlugin.PartAnimation.PartAnimationOpeArg.Argument.Abrir;
 using SinTachiePlugin.PartAnimation.PartAnimationOpeArg.Argument.Cerrar;
 using SinTachiePlugin.PartAnimation.PartAnimationOpeArg.Argument.Interval;
@@ -50,11 +50,14 @@ namespace SinTachiePlugin.PartAnimation.PartAnimationOpeArg.Parameter
             if (timespan < 0)
                 return PartAnimationResultA.FromVolume(a);
 
-            double interval = fl.GetValue(Interval, fps);
-            double transition = fl.GetValue(Transition, fps);
+            double interval = Math.Max(0, fl.GetValue(Interval, fps));
+            double transition = Math.Max(0, fl.GetValue(Transition, fps));
+            if (transition + interval <= 0)
+                return PartAnimationResultA.FromVolume(a);
+
             double surplus = timespan % (transition + interval);
 
-            if (surplus > transition)
+            if (surplus > transition || transition <= 0)
                 return PartAnimationResultA.FromVolume(a);
 
             double rate = surplus / transition;

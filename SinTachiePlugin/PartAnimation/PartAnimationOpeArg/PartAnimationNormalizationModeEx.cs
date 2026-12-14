@@ -1,4 +1,4 @@
-﻿using SinTachiePlugin.Enums;
+using SinTachiePlugin.Enums;
 using SinTachiePlugin.Properties;
 
 namespace SinTachiePlugin.PartAnimation.PartAnimationOpeArg
@@ -80,7 +80,7 @@ namespace SinTachiePlugin.PartAnimation.PartAnimationOpeArg
                         else
                         {
                             // 量子化（インデックス化）
-                            i_2 = (int)Math.Floor(d_0 * indexCount);
+                            i_2 = (int)Math.Floor(d_2 * indexCount);
 
                             // 量子化後の値が0、ループの原点を示す場合
                             if (i_2 == indexCount)

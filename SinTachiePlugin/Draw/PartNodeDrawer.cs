@@ -1,4 +1,4 @@
-﻿using System.Numerics;
+using System.Numerics;
 using Vortice.Direct2D1;
 using Vortice.Direct2D1.Effects;
 using YukkuriMovieMaker.Commons;
@@ -227,6 +227,7 @@ namespace SinTachiePlugin.Draw
             {
                 _opacity.SetInput(0, null, true);
                 _opacityOutput?.Dispose();
+                _opacityOutput = null;
                 _opacity.Dispose();
                 _opacity = null;
             }

@@ -1,4 +1,4 @@
-﻿using SinTachiePlugin.Draw.ParamGroupOfPartNode;
+using SinTachiePlugin.Draw.ParamGroupOfPartNode;
 using SinTachiePlugin.Enums;
 using Vortice.Direct2D1;
 using Vortice.Direct2D1.Effects;
@@ -30,8 +30,12 @@ namespace SinTachiePlugin.Draw.MultiPartBlend
         {
             _tupples.Clear();
             _cmdl?.Dispose();
+            _cmdl = null;
             _trans.SetInput(0, _empty, true);
         }
+
+        static string GetInsertTargetTag(PGoPN_LayerInformation lig)
+            => lig.InsertDefineMode == PartInsertDefineMode.ToParentAndPosition ? lig.Parent : lig.TagToInsert;
 
         public void Update(IEnumerable<MultiPartBlendTuple> tupples, bool orderCheck)
         {
@@ -75,7 +79,14 @@ namespace SinTachiePlugin.Draw.MultiPartBlend
                 while (true)
                 {
                     PGoPN_LayerInformation lig_0 = pit_0.Target.Node.Params.LayerInformationGroup;
-                    pit_0 = pit_a0.First(x => x.Target.Node.Tag == lig_0.TagToInsert);
+                    string targetTag = GetInsertTargetTag(lig_0);
+                    if (pit_a0.FirstOrDefault(x => x.Target.Node.Tag == targetTag) is not PartInsertTuple nextTarget)
+                    {
+                        pit_l3.ForEach(x => pit_l0.Remove(x));
+                        pit_l1.AddRange(pit_l3);
+                        break;
+                    }
+                    pit_0 = nextTarget;
 
                     int i_0 = pit_l3.IndexOf(pit_0);
 
@@ -106,7 +117,7 @@ namespace SinTachiePlugin.Draw.MultiPartBlend
                 {
                     PGoPN_LayerInformation lig_0 = pit_1.Target.Node.Params.LayerInformationGroup;
 
-                    if (lig_0.TagToInsert == pit_0.Target.Node.Tag)
+                    if (GetInsertTargetTag(lig_0) == pit_0.Target.Node.Tag)
                     {
                         pit_l0.Add(pit_1);
                         pit_l3.Add(pit_1);
@@ -135,7 +146,7 @@ namespace SinTachiePlugin.Draw.MultiPartBlend
                     {
                         PGoPN_LayerInformation lig_0 = pit_1.Target.Node.Params.LayerInformationGroup;
 
-                        if (lig_0.TagToInsert == pit_0.Target.Node.Tag)
+                        if (GetInsertTargetTag(lig_0) == pit_0.Target.Node.Tag)
                         {
                             pit_l3.Add(pit_1);
 
@@ -198,6 +209,7 @@ namespace SinTachiePlugin.Draw.MultiPartBlend
                 _tupples.Clear();
                 _tupples.AddRange(mpbt_l1);
                 _cmdl?.Dispose();
+                _cmdl = null;
                 
                 if (mpbt_l1.Count == 0)
                 {
@@ -207,16 +219,24 @@ namespace SinTachiePlugin.Draw.MultiPartBlend
                 {
                     ID2D1DeviceContext6 dc = _devices.DeviceContext;
                     _cmdl = dc.CreateCommandList();
+                    using var prevTarget = dc.Target;
                     dc.Target = _cmdl;
-                    dc.BeginDraw();
-                    dc.Clear(null);
+                    try
+                    {
+                        dc.BeginDraw();
+                        dc.Clear(null);
 
-                    foreach (MultiPartBlendTuple mpbt_0 in mpbt_l1)
-                        DrawOrBlend(dc, mpbt_0);
+                        foreach (MultiPartBlendTuple mpbt_0 in mpbt_l1)
+                            DrawOrBlend(dc, mpbt_0);
 
-                    dc.EndDraw();
-                    _cmdl.Close();//CommandListはEndDraw()の後に必ずClose()を呼んで閉じる必要がある
-                    _trans.SetInput(0, _cmdl, true);
+                        dc.EndDraw();
+                        _cmdl.Close();//CommandListはEndDraw()の後に必ずClose()を呼んで閉じる必要がある
+                        _trans.SetInput(0, _cmdl, true);
+                    }
+                    finally
+                    {
+                        dc.Target = prevTarget;
+                    }
                 }
             }
         }
@@ -364,7 +384,7 @@ namespace SinTachiePlugin.Draw.MultiPartBlend
 
         private static List<PartInsertTuple> OrderByZAndPriority(List<PartInsertTuple> ts)
         {
-            PartInsertTuple[] pit_a0 = [.. ts.Where(x => x.Target.Node.Params.DrawingGroup.ZSort == ZSortMode2.IgnorePriority)];
+            PartInsertTuple[] pit_a0 = [.. ts.Where(x => x.Target.Node.Params.DrawingGroup.ZSort == ZSortMode2.IgnorePriority).OrderBy(x => x.Target.Node.Z)];
             int i_0;
 
             for (i_0 = 0; i_0 < pit_a0.Length; i_0++)

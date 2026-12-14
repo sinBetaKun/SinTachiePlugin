@@ -1,7 +1,8 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
 		<TargetFramework>net11.0-windows10.0.19041.0</TargetFramework>
+		<PlatformTarget>x64</PlatformTarget>
 		<ImplicitUsings>enable</ImplicitUsings>
 		<Nullable>enable</Nullable>
 		<UseWPF>true</UseWPF>
@@ -15,6 +16,9 @@
 	<ItemGroup>
 		<Reference Include="Newtonsoft.Json">
 			<HintPath>$(YMM4DirPath)Newtonsoft.Json.dll</HintPath>
+		</Reference>
+		<Reference Include="PsdParser">
+			<HintPath>$(YMM4DirPath)PsdParser.dll</HintPath>
 		</Reference>
 		<Reference Include="SharpGen.Runtime">
 			<HintPath>$(YMM4DirPath)SharpGen.Runtime.dll</HintPath>
@@ -33,9 +37,6 @@
 		</Reference>
 		<Reference Include="NAudio.Core">
 			<HintPath>$(YMM4DirPath)NAudio.Core.dll</HintPath>
-		</Reference>
-		<Reference Include="PsdParser">
-			<HintPath>$(YMM4DirPath)PsdParser.dll</HintPath>
 		</Reference>
 		<Reference Include="YukkuriMovieMaker">
 			<HintPath>$(YMM4DirPath)YukkuriMovieMaker.dll</HintPath>
@@ -74,8 +75,7 @@
 	</ItemGroup>
 
 	<Target Name="PostBuild" AfterTargets="PostBuildEvent">
-	<Exec Command="mkdir &quot;$(YMM4DirPath)user\plugin\$(ProjectName)&quot; &gt; NUL 2&gt;&amp;1&#xD;&#xA;copy &quot;$(TargetPath)&quot; &quot;D:\sinBeta\app\YukkuriMovieMaker_v4\user\plugin\$(ProjectName)\&quot;" />
-
+		<Exec Command="mkdir &quot;$(YMM4DirPath)user\plugin\$(ProjectName)&quot; &gt; NUL 2&gt;&amp;1&#xD;&#xA;copy &quot;$(TargetPath)&quot; &quot;$(YMM4DirPath)user\plugin\$(ProjectName)\&quot;" />
 	</Target>
 
 </Project>

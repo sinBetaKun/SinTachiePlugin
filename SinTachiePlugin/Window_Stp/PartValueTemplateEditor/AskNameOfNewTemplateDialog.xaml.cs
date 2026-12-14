@@ -1,4 +1,4 @@
-﻿using SinTachiePlugin.Informations;
+using SinTachiePlugin.Informations;
 using SinTachiePlugin.Properties;
 using System.Windows;
 using System.Windows.Controls;
@@ -29,6 +29,8 @@ namespace SinTachiePlugin.Window_Stp.PartValueTemplateEditor
             if (TemplateNameComboBox.Template.FindName("PART_EditableTextBox", TemplateNameComboBox) is not TextBox tb)
                 return;
 
+            if (_editableTextBox is not null)
+                _editableTextBox.TextChanged -= EditableTextBox_TextChanged;
             _editableTextBox = tb;
             _editableTextBox.TextChanged += EditableTextBox_TextChanged;
         }
@@ -55,6 +57,7 @@ namespace SinTachiePlugin.Window_Stp.PartValueTemplateEditor
         {
             if (e.Key == Key.Enter && CheckText())
             {
+                e.Handled = true;
                 CheckSameName();
             }
         }

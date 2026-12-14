@@ -1,4 +1,4 @@
-﻿using PsdParser;
+using PsdParser;
 using SinTachiePlugin.Draw.DataAndOutput;
 using SinTachiePlugin.Draw.ParamGroupOfPartNode;
 using SinTachiePlugin.Enums;
@@ -145,6 +145,7 @@ namespace SinTachiePlugin.Draw.OverallManaging
                         if (_psdDOs.FirstOrDefault(x => x.FilePath == sg_0.FilePath && sg_0.EnableLayers.SequenceEqual(x.EnableLayers)) is PsdDataAndOutput pso_0
                         && pso_0.Output is not null)
                         {
+                            pso_0.Used = true;
                             pn.SetSource(pso_0.Output);
                         }
                         else
@@ -202,13 +203,13 @@ namespace SinTachiePlugin.Draw.OverallManaging
 
                                 if (vdo_l1.Count > 0)
                                 {
-                                    List<VideoDataAndOutput> vdo_l2 = [.. vdo_l0.Where(x => x.Time <= ts_0)];
+                                    List<VideoDataAndOutput> vdo_l2 = [.. vdo_l1.Where(x => x.Time <= ts_0)];
                                     VideoDataAndOutput vdo_1;
 
-                                    if (vdo_l1.Count > 0)
-                                        vdo_1 = vdo_l1.OrderBy(x => x.Time).First();
+                                    if (vdo_l2.Count > 0)
+                                        vdo_1 = vdo_l2.OrderByDescending(x => x.Time).First();
                                     else
-                                        vdo_1 = vdo_l0.OrderBy(x => x.Time).Last();
+                                        vdo_1 = vdo_l1.OrderBy(x => x.Time).First();
 
                                     vdo_1.Update(ts_0);
 
@@ -286,13 +287,13 @@ namespace SinTachiePlugin.Draw.OverallManaging
 
                                 if (l1.Count > 0)
                                 {
-                                    List<SceneDataAndOutput> l2 = [.. l0.Where(x => x.Time <= t0)];
+                                    List<SceneDataAndOutput> l2 = [.. l1.Where(x => x.Time <= t0)];
                                     SceneDataAndOutput _2;
 
-                                    if (l1.Count > 0)
-                                        _2 = l1.OrderBy(x => x.Time).First();
+                                    if (l2.Count > 0)
+                                        _2 = l2.OrderByDescending(x => x.Time).First();
                                     else
-                                        _2 = l0.OrderBy(x => x.Time).Last();
+                                        _2 = l1.OrderBy(x => x.Time).First();
 
                                     _2.Update(desc, t0);
 

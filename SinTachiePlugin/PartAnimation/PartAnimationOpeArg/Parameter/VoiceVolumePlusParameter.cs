@@ -1,4 +1,4 @@
-﻿using SinTachiePlugin.Draw;
+using SinTachiePlugin.Draw;
 using SinTachiePlugin.PartAnimation.PartAnimationOpeArg.Argument.Abrir;
 using SinTachiePlugin.PartAnimation.PartAnimationOpeArg.Argument.Cerrar;
 using SinTachiePlugin.PartAnimation.PartAnimationOpeArg.Argument.Inithal;
@@ -86,6 +86,8 @@ namespace SinTachiePlugin.PartAnimation.PartAnimationOpeArg.Parameter
                 abrirParameter.CopyTo(this);
             if (store.Load<CerrarSharedData>() is CerrarSharedData cerrarParameter)
                 cerrarParameter.CopyTo(this);
+            if (store.Load<InitialSharedData>() is InitialSharedData initialParameter)
+                initialParameter.CopyTo(this);
         }
     }
 }
